@@ -1,0 +1,282 @@
+.sx-charts-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: var(--space-5);
+}
+
+.sx-chart-card {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  background: linear-gradient(
+    155deg,
+    rgba(36, 21, 47, 0.56) 0%,
+    rgba(24, 15, 32, 0.66) 100%
+  );
+}
+
+.sx-chart-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.sx-chart-title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--color-ice-silver);
+}
+
+.sx-chart-subtitle {
+  margin-top: 3px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.sx-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.sx-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sx-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.sx-legend-swatch--marigold {
+  background: var(--color-marigold);
+}
+
+.sx-legend-swatch--lavender {
+  background: rgba(185, 166, 204, 0.35);
+  border: 1px solid var(--lavender-border);
+}
+
+/* 7-day bar chart */
+.sx-bar-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: end;
+  min-height: 210px;
+  padding: var(--space-4) var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  background: rgba(24, 15, 32, 0.36);
+  border: 1px solid var(--border-subtle);
+}
+
+.sx-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.sx-bar-value {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sx-bar-col.is-today .sx-bar-value {
+  color: var(--color-marigold);
+  font-weight: 600;
+}
+
+.sx-bar-track {
+  position: relative;
+  width: 100%;
+  max-width: 34px;
+  height: 132px;
+  border-radius: 10px;
+  background: rgba(220, 228, 234, 0.05);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.sx-bar-target {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(185, 166, 204, 0.16) 0%,
+    rgba(185, 166, 204, 0.04) 100%
+  );
+}
+
+.sx-bar-fill {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(
+    180deg,
+    var(--color-marigold) 0%,
+    rgba(245, 185, 66, 0.72) 100%
+  );
+  transition: height var(--duration-slow) var(--ease-standard);
+}
+
+.sx-bar-col.is-today .sx-bar-fill {
+  box-shadow: var(--glow-marigold-soft);
+}
+
+.sx-bar-day {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sx-bar-col.is-today .sx-bar-day {
+  color: var(--color-ice-silver);
+  font-weight: 600;
+}
+
+/* Ring & Category breakdown */
+.sx-ring-layout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex: 1;
+}
+
+.sx-ring-wrap {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  flex-shrink: 0;
+}
+
+.sx-ring-svg {
+  transform: rotate(-90deg);
+}
+
+.sx-ring-track {
+  fill: none;
+  stroke: rgba(220, 228, 234, 0.12);
+}
+
+.sx-ring-progress {
+  fill: none;
+  stroke: var(--color-marigold);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--duration-slow) var(--ease-standard);
+  filter: drop-shadow(0 0 8px rgba(245, 185, 66, 0.3));
+}
+
+.sx-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.sx-ring-pct {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-ice-silver);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sx-ring-label {
+  margin-top: 3px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.sx-category-breakdown {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sx-cat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sx-cat-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.sx-cat-name {
+  color: var(--color-ice-silver);
+  font-weight: 500;
+}
+
+.sx-cat-ratio {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sx-cat-bar-track {
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(220, 228, 234, 0.1);
+  overflow: hidden;
+}
+
+.sx-cat-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--color-soft-lavender) 0%,
+    var(--color-marigold) 100%
+  );
+  transition: width var(--duration-slow) var(--ease-standard);
+}
+
+.sx-chart-empty {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .sx-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .sx-ring-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sx-ring-wrap {
+    margin: 0 auto;
+  }
+
+  .sx-bar-day {
+    font-size: 0.7rem;
+  }
+}

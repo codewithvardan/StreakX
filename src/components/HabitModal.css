@@ -1,0 +1,121 @@
+.sx-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(14, 8, 20, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: backdropFadeIn var(--duration-fast) var(--ease-standard) both;
+}
+
+.sx-modal {
+  width: 100%;
+  max-width: 460px;
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  animation: modalSlideIn var(--duration-base) var(--ease-standard) both;
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sx-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.sx-modal-title {
+  font-size: 1.25rem;
+  color: var(--color-ice-silver);
+}
+
+.sx-modal-subtitle {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.sx-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--glass-tint-silver);
+  color: var(--color-frosted-silver);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.sx-modal-close:hover {
+  background: var(--glass-tint-silver-hover);
+  border-color: var(--border-glass-strong);
+  color: var(--color-ice-silver);
+}
+
+.sx-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sx-select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.sx-select option {
+  background: var(--color-aubergine-deep);
+  color: var(--color-ice-silver);
+}
+
+.sx-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 480px) {
+  .sx-modal {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .sx-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .sx-modal-actions .btn {
+    width: 100%;
+  }
+}
