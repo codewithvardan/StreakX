@@ -29,12 +29,12 @@
   background: rgba(220, 228, 234, 0.08);
 }
 
-.auth-orb--red {
+.auth-orb--fire {
   width: 280px;
   height: 280px;
   bottom: 10%;
   right: calc(50% - 320px);
-  background: rgba(229, 57, 70, 0.14);
+  background: rgba(255, 107, 26, 0.15);
 }
 
 .auth-card {
@@ -78,10 +78,10 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-md);
-  background: var(--red-soft);
-  border: 1px solid var(--border-red);
-  color: var(--color-red);
-  box-shadow: var(--glow-red-soft);
+  background: var(--fire-soft);
+  border: 1px solid var(--border-fire);
+  color: var(--color-fire-bright);
+  box-shadow: var(--glow-fire-soft);
 }
 
 .auth-logo {
@@ -92,7 +92,7 @@
 }
 
 .auth-logo span {
-  color: var(--color-red);
+  color: var(--color-fire-bright);
 }
 
 .auth-subtitle {
@@ -134,7 +134,7 @@
 
 .auth-mode-tab.is-active {
   background: var(--glass-tint-silver-hover);
-  border-color: var(--border-red);
+  border-color: var(--border-fire);
   color: var(--color-silver-bright);
 }
 
@@ -175,7 +175,7 @@
   border: none;
   padding: 2px 6px;
   margin-left: 4px;
-  color: var(--color-red-hover);
+  color: var(--color-fire-bright);
   font-weight: 600;
   cursor: pointer;
   border-radius: 6px;

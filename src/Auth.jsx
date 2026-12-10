@@ -51,7 +51,7 @@ function Auth() {
     <main className="auth-container">
       <div className="auth-ambient" aria-hidden="true">
         <span className="auth-orb auth-orb--silver" />
-        <span className="auth-orb auth-orb--red" />
+        <span className="auth-orb auth-orb--fire" />
       </div>
 
       <section className="auth-card glass-panel-elevated" aria-labelledby="auth-heading">

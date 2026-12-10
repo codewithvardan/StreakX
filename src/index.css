@@ -27,7 +27,7 @@ body {
     ),
     radial-gradient(
       680px circle at 86% 14%,
-      rgba(229, 57, 70, 0.085) 0%,
+      rgba(255, 107, 26, 0.095) 0%,
       transparent 50%
     ),
     linear-gradient(
@@ -77,7 +77,7 @@ a {
 
 /* Visible keyboard focus states */
 :focus-visible {
-  outline: 2px solid var(--color-red);
+  outline: 2px solid var(--color-fire-bright);
   outline-offset: 2px;
 }
 
@@ -153,20 +153,20 @@ a {
 }
 
 .btn-primary {
-  background: var(--color-red);
-  color: var(--text-on-red);
-  border-color: rgba(240, 75, 88, 0.85);
-  box-shadow: 0 6px 20px -6px rgba(229, 57, 70, 0.55);
+  background: linear-gradient(135deg, var(--color-fire-bright) 0%, var(--color-fire) 100%);
+  color: var(--text-on-fire);
+  border-color: rgba(255, 138, 61, 0.85);
+  box-shadow: 0 6px 20px -6px rgba(255, 107, 26, 0.55);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--color-red-hover);
+  background: linear-gradient(135deg, var(--color-fire-ember) 0%, var(--color-fire-bright) 100%);
   transform: translateY(-1px);
-  box-shadow: var(--glow-red);
+  box-shadow: var(--glow-fire);
 }
 
 .btn-primary:active:not(:disabled) {
-  background: var(--color-red-active);
+  background: var(--color-fire-deep);
   transform: translateY(0);
 }
 
@@ -228,15 +228,15 @@ a {
 
 .glass-input:focus {
   outline: none;
-  border-color: var(--color-red);
+  border-color: var(--color-fire);
   background: var(--glass-input-bg-focus);
-  box-shadow: 0 0 0 3px rgba(229, 57, 70, 0.20);
+  box-shadow: 0 0 0 3px rgba(255, 107, 26, 0.22);
 }
 
 .glass-input:focus-visible {
   outline: none;
-  border-color: var(--color-red);
-  box-shadow: 0 0 0 3px rgba(229, 57, 70, 0.28);
+  border-color: var(--color-fire);
+  box-shadow: 0 0 0 3px rgba(255, 107, 26, 0.30);
 }
 
 /* Status Banner (non-color-only feedback) */

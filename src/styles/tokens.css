@@ -1,5 +1,5 @@
 /* ==========================================================================
-   STREAKX DESIGN SYSTEM TOKENS — OBSIDIAN BLACK, SILVER & CRIMSON GLASS
+   STREAKX DESIGN SYSTEM TOKENS — OBSIDIAN BLACK, SILVER & FIRE ORANGE GLASS
    ========================================================================== */
 
 :root {
@@ -10,16 +10,17 @@
   --color-silver: #DCE4EA;
   --color-silver-bright: #F1F5F9;
   --color-silver-muted: #98A3B0;
-  --color-red: #E53946;
-  --color-red-hover: #F04B58;
-  --color-red-active: #C82835;
+  --color-fire: #FF6B1A;
+  --color-fire-bright: #FF8A3D;
+  --color-fire-deep: #E04E09;
+  --color-fire-ember: #FFB26B;
 
   /* Semantic Text */
   --text-primary: var(--color-silver);
   --text-strong: var(--color-silver-bright);
   --text-secondary: var(--color-silver-muted);
   --text-muted: rgba(152, 163, 176, 0.72);
-  --text-on-red: #F8FAFC;
+  --text-on-fire: #0A080C;
 
   /* Translucent Glass Surfaces */
   --bg-canvas: var(--color-black-deep);
@@ -33,8 +34,8 @@
   --glass-input-bg-focus: rgba(14, 15, 20, 0.85);
 
   /* Accent Surfaces */
-  --red-soft: rgba(229, 57, 70, 0.14);
-  --red-medium: rgba(229, 57, 70, 0.24);
+  --fire-soft: rgba(255, 107, 26, 0.14);
+  --fire-medium: rgba(255, 107, 26, 0.25);
   --silver-soft: rgba(220, 228, 234, 0.10);
 
   /* Status Colors (paired with icons/text, never color-only) */
@@ -42,21 +43,21 @@
   --status-success-bg: rgba(52, 211, 153, 0.12);
   --status-success-border: rgba(52, 211, 153, 0.38);
   --status-error-text: #FECDD3;
-  --status-error-bg: rgba(229, 57, 70, 0.16);
-  --status-error-border: rgba(240, 75, 88, 0.48);
+  --status-error-bg: rgba(244, 63, 94, 0.16);
+  --status-error-border: rgba(251, 113, 133, 0.48);
 
-  /* Thin Silver & Accent Borders */
+  /* Thin Silver & Fire Borders */
   --border-subtle: rgba(220, 228, 234, 0.10);
   --border-glass: rgba(220, 228, 234, 0.17);
   --border-glass-strong: rgba(220, 228, 234, 0.30);
-  --border-red: rgba(229, 57, 70, 0.55);
+  --border-fire: rgba(255, 107, 26, 0.58);
 
   /* Blur Levels */
   --blur-sm: 10px;
   --blur-md: 16px;
   --blur-lg: 24px;
 
-  /* Soft Shadows & Restrained Ambient Glows */
+  /* Soft Shadows & Restrained Fire Glows */
   --shadow-glass:
     0 14px 36px -10px rgba(0, 0, 0, 0.72),
     0 2px 8px rgba(0, 0, 0, 0.45),
@@ -65,8 +66,8 @@
     0 24px 54px -12px rgba(0, 0, 0, 0.85),
     0 4px 16px rgba(0, 0, 0, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  --glow-red-soft: 0 0 22px -4px rgba(229, 57, 70, 0.32);
-  --glow-red: 0 0 28px -2px rgba(229, 57, 70, 0.45);
+  --glow-fire-soft: 0 0 24px -4px rgba(255, 107, 26, 0.34);
+  --glow-fire: 0 0 30px -2px rgba(255, 107, 26, 0.50);
 
   /* Rounded Corners (16–24px for cards/surfaces) */
   --radius-sm: 10px;

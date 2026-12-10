@@ -21,10 +21,10 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  background: var(--red-soft);
-  border: 1px solid var(--border-red);
-  color: var(--color-red);
-  box-shadow: var(--glow-red-soft);
+  background: var(--fire-soft);
+  border: 1px solid var(--border-fire);
+  color: var(--color-fire-bright);
+  box-shadow: var(--glow-fire-soft);
 }
 
 .app-loading-text {
