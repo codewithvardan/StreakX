@@ -1,82 +1,94 @@
 /* ==========================================================================
-   STREAKX DESIGN SYSTEM TOKENS — GRITTY ICE SILVER EDITION
-   Ice Silver background, Deep Aubergine ink & borders, Marigold accents
+   STREAKX DESIGN SYSTEM TOKENS — OBSIDIAN BLACK, SILVER & CRIMSON GLASS
    ========================================================================== */
 
 :root {
-  /* Core Brand Palette */
-  --color-ice-silver: #DCE4EA;
-  --color-ice-silver-light: #E8EEF3;
-  --color-frosted-silver: #AEBBC7;
-  --color-silver-slate: #C7D2DC;
-  --color-aubergine-deep: #24152F;
-  --color-aubergine-dark: #180F20;
-  --color-marigold: #F5B942;
-  --color-soft-lavender: #B9A6CC;
+  /* Core Palette */
+  --color-black-deep: #070709;
+  --color-black-surface: #101116;
+  --color-black-elevated: #171921;
+  --color-silver: #DCE4EA;
+  --color-silver-bright: #F1F5F9;
+  --color-silver-muted: #98A3B0;
+  --color-red: #E53946;
+  --color-red-hover: #F04B58;
+  --color-red-active: #C82835;
 
-  /* Semantic Text (Deep Aubergine ink) */
-  --text-primary: var(--color-aubergine-deep);
-  --text-strong: var(--color-aubergine-dark);
-  --text-secondary: rgba(36, 21, 47, 0.78);
-  --text-muted: rgba(36, 21, 47, 0.62);
-  --text-on-dark: var(--color-ice-silver);
-  --text-on-marigold: var(--color-aubergine-dark);
+  /* Semantic Text */
+  --text-primary: var(--color-silver);
+  --text-strong: var(--color-silver-bright);
+  --text-secondary: var(--color-silver-muted);
+  --text-muted: rgba(152, 163, 176, 0.72);
+  --text-on-red: #F8FAFC;
 
-  /* Solid Tactile Surfaces (Zero Glassmorphism) */
-  --bg-canvas: var(--color-ice-silver);
-  --bg-surface: var(--color-ice-silver-light);
-  --bg-surface-alt: #D1DCE4;
-  --bg-surface-raised: #EFF4F7;
-  --bg-nav: #D5DFE7;
-  --bg-input: #EFF4F7;
-  --bg-input-focus: #FFFFFF;
+  /* Translucent Glass Surfaces */
+  --bg-canvas: var(--color-black-deep);
+  --glass-nav-bg: rgba(10, 11, 15, 0.74);
+  --glass-bg-subtle: rgba(18, 19, 25, 0.48);
+  --glass-bg: rgba(18, 20, 26, 0.62);
+  --glass-bg-elevated: rgba(22, 24, 32, 0.76);
+  --glass-tint-silver: rgba(220, 228, 234, 0.06);
+  --glass-tint-silver-hover: rgba(220, 228, 234, 0.12);
+  --glass-input-bg: rgba(10, 11, 15, 0.64);
+  --glass-input-bg-focus: rgba(14, 15, 20, 0.85);
 
   /* Accent Surfaces */
-  --marigold-soft: #FBE4B0;
-  --marigold-hover: #F7C45B;
-  --marigold-active: #E4A52D;
-  --lavender-soft: #DFD5EA;
-  --lavender-mid: #C8B8DA;
+  --red-soft: rgba(229, 57, 70, 0.14);
+  --red-medium: rgba(229, 57, 70, 0.24);
+  --silver-soft: rgba(220, 228, 234, 0.10);
 
-  /* Status Colors (High-contrast on Ice Silver, paired with icons/text) */
-  --status-success-text: var(--color-aubergine-dark);
-  --status-success-bg: #FBE4B0;
-  --status-success-border: var(--color-aubergine-deep);
-  --status-error-text: #5E1427;
-  --status-error-bg: #F4D5DC;
-  --status-error-border: #7A1C34;
+  /* Status Colors (paired with icons/text, never color-only) */
+  --status-success-text: #D1FAE5;
+  --status-success-bg: rgba(52, 211, 153, 0.12);
+  --status-success-border: rgba(52, 211, 153, 0.38);
+  --status-error-text: #FECDD3;
+  --status-error-bg: rgba(229, 57, 70, 0.16);
+  --status-error-border: rgba(240, 75, 88, 0.48);
 
-  /* Crisp Gritty Borders */
-  --border-subtle: rgba(36, 21, 47, 0.22);
-  --border-hard: var(--color-aubergine-deep);
-  --border-strong: var(--color-aubergine-dark);
+  /* Thin Silver & Accent Borders */
+  --border-subtle: rgba(220, 228, 234, 0.10);
+  --border-glass: rgba(220, 228, 234, 0.17);
+  --border-glass-strong: rgba(220, 228, 234, 0.30);
+  --border-red: rgba(229, 57, 70, 0.55);
 
-  /* Hard Offset Tactile Shadows */
-  --shadow-sm: 3px 3px 0 var(--color-aubergine-deep);
-  --shadow-card: 5px 5px 0 var(--color-aubergine-deep);
-  --shadow-card-hover: 7px 7px 0 var(--color-aubergine-dark);
-  --shadow-elevated: 8px 8px 0 var(--color-aubergine-dark);
-  --shadow-marigold: 4px 4px 0 var(--color-aubergine-dark);
+  /* Blur Levels */
+  --blur-sm: 10px;
+  --blur-md: 16px;
+  --blur-lg: 24px;
 
-  /* Crisp Corners */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-card: 10px;
-  --radius-lg: 12px;
+  /* Soft Shadows & Restrained Ambient Glows */
+  --shadow-glass:
+    0 14px 36px -10px rgba(0, 0, 0, 0.72),
+    0 2px 8px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-elevated:
+    0 24px 54px -12px rgba(0, 0, 0, 0.85),
+    0 4px 16px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --glow-red-soft: 0 0 22px -4px rgba(229, 57, 70, 0.32);
+  --glow-red: 0 0 28px -2px rgba(229, 57, 70, 0.45);
+
+  /* Rounded Corners (16–24px for cards/surfaces) */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-card: 18px;
+  --radius-lg: 22px;
+  --radius-xl: 24px;
   --radius-pill: 9999px;
 
   /* Typography */
   --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 
-  /* Snappy Mechanical Transitions */
-  --duration-fast: 140ms;
-  --duration-base: 200ms;
-  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Smooth Transitions (200–300ms) */
+  --duration-fast: 200ms;
+  --duration-base: 260ms;
+  --duration-slow: 300ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout & Spacing */
   --container-max: 1180px;
-  --nav-height: 70px;
+  --nav-height: 72px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
