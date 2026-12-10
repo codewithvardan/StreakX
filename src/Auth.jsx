@@ -49,11 +49,6 @@ function Auth() {
 
   return (
     <main className="auth-container">
-      <div className="auth-ambient" aria-hidden="true">
-        <span className="auth-orb auth-orb--lavender" />
-        <span className="auth-orb auth-orb--marigold" />
-      </div>
-
       <section className="auth-card glass-panel-elevated" aria-labelledby="auth-heading">
         <header className="auth-header">
           <div className="auth-brand" aria-label="StreakX">
