@@ -6,9 +6,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-4);
-  background: rgba(14, 8, 20, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(24, 15, 32, 0.72);
   animation: backdropFadeIn var(--duration-fast) var(--ease-standard) both;
 }
 
@@ -16,7 +14,6 @@
   width: 100%;
   max-width: 460px;
   padding: var(--space-8);
-  border-radius: var(--radius-xl);
   animation: modalSlideIn var(--duration-base) var(--ease-standard) both;
 }
 
@@ -32,11 +29,11 @@
 @keyframes modalSlideIn {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.98);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
@@ -50,12 +47,14 @@
 
 .sx-modal-title {
   font-size: 1.25rem;
-  color: var(--color-ice-silver);
+  font-weight: 800;
+  color: var(--text-strong);
 }
 
 .sx-modal-subtitle {
   margin-top: 4px;
   font-size: 0.875rem;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
@@ -66,21 +65,19 @@
   width: 34px;
   height: 34px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--glass-tint-silver);
-  color: var(--color-frosted-silver);
+  border: 2px solid var(--border-hard);
+  background: var(--bg-surface);
+  color: var(--text-strong);
   cursor: pointer;
   flex-shrink: 0;
   transition:
     background-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard);
+    transform var(--duration-fast) var(--ease-standard);
 }
 
 .sx-modal-close:hover {
-  background: var(--glass-tint-silver-hover);
-  border-color: var(--border-glass-strong);
-  color: var(--color-ice-silver);
+  background: var(--marigold-soft);
+  transform: translate(-1px, -1px);
 }
 
 .sx-modal-form {
@@ -95,8 +92,8 @@
 }
 
 .sx-select option {
-  background: var(--color-aubergine-deep);
-  color: var(--color-ice-silver);
+  background: var(--bg-surface-raised);
+  color: var(--text-strong);
 }
 
 .sx-modal-actions {
