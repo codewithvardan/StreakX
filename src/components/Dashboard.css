@@ -41,7 +41,7 @@
 }
 
 .sx-welcome-title span {
-  color: var(--color-red-hover);
+  color: var(--color-fire-bright);
 }
 
 .sx-welcome-subtitle {
@@ -82,8 +82,8 @@
 }
 
 .sx-stat-card--streak-active {
-  border-color: rgba(229, 57, 70, 0.42);
-  box-shadow: var(--shadow-glass), var(--glow-red-soft);
+  border-color: rgba(255, 107, 26, 0.44);
+  box-shadow: var(--shadow-glass), var(--glow-fire-soft);
 }
 
 .sx-stat-top {
@@ -104,9 +104,9 @@
 }
 
 .sx-stat-icon--marigold {
-  background: var(--red-soft);
-  border-color: rgba(229, 57, 70, 0.42);
-  color: var(--color-red-hover);
+  background: var(--fire-soft);
+  border-color: rgba(255, 107, 26, 0.42);
+  color: var(--color-fire-bright);
 }
 
 .sx-stat-icon--lavender {
@@ -130,9 +130,9 @@
 }
 
 .sx-stat-badge--marigold {
-  background: var(--red-soft);
-  color: #FDA4AF;
-  border: 1px solid rgba(229, 57, 70, 0.36);
+  background: var(--fire-soft);
+  color: var(--color-fire-ember);
+  border: 1px solid rgba(255, 107, 26, 0.38);
 }
 
 .sx-stat-badge--lavender {
@@ -179,7 +179,7 @@
 .sx-stat-progress-fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--color-silver) 0%, var(--color-red) 100%);
+  background: linear-gradient(90deg, var(--color-silver) 0%, var(--color-fire) 100%);
   transition: width var(--duration-slow) var(--ease-standard);
 }
 
@@ -238,8 +238,8 @@
 }
 
 .sx-filter-pill.is-active {
-  background: var(--red-soft);
-  border-color: var(--border-red);
+  background: var(--fire-soft);
+  border-color: var(--border-fire);
   color: var(--color-silver-bright);
 }
 
@@ -268,7 +268,7 @@
 }
 
 .sx-habit-card.is-completed {
-  border-color: rgba(229, 57, 70, 0.42);
+  border-color: rgba(255, 107, 26, 0.44);
 }
 
 .sx-habit-card-top {
@@ -297,9 +297,9 @@
 }
 
 .sx-habit-card.is-completed .sx-habit-icon {
-  background: var(--red-soft);
-  border-color: rgba(229, 57, 70, 0.4);
-  color: var(--color-red-hover);
+  background: var(--fire-soft);
+  border-color: rgba(255, 107, 26, 0.42);
+  color: var(--color-fire-bright);
 }
 
 .sx-habit-category {
@@ -376,10 +376,10 @@
 }
 
 .sx-streak-chip.is-lit {
-  color: #FDA4AF;
-  background: var(--red-soft);
-  border-color: rgba(229, 57, 70, 0.42);
-  box-shadow: var(--glow-red-soft);
+  color: var(--color-fire-ember);
+  background: var(--fire-soft);
+  border-color: rgba(255, 107, 26, 0.42);
+  box-shadow: var(--glow-fire-soft);
 }
 
 .sx-complete-btn {
@@ -423,16 +423,16 @@
 }
 
 .sx-complete-btn.is-done {
-  background: var(--red-soft);
-  border-color: var(--border-red);
+  background: var(--fire-soft);
+  border-color: var(--border-fire);
   color: var(--color-silver-bright);
-  box-shadow: var(--glow-red-soft);
+  box-shadow: var(--glow-fire-soft);
 }
 
 .sx-complete-btn.is-done .sx-complete-check {
-  background: var(--color-red);
-  border-color: var(--color-red-hover);
-  color: var(--text-on-red);
+  background: linear-gradient(135deg, var(--color-fire-bright) 0%, var(--color-fire) 100%);
+  border-color: var(--color-fire-bright);
+  color: var(--text-on-fire);
 }
 
 .sx-empty-state {

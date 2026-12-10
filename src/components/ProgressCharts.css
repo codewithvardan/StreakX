@@ -57,7 +57,7 @@
 }
 
 .sx-legend-swatch--marigold {
-  background: var(--color-red);
+  background: var(--color-fire);
 }
 
 .sx-legend-swatch--lavender {
@@ -93,7 +93,7 @@
 }
 
 .sx-bar-col.is-today .sx-bar-value {
-  color: var(--color-red-hover);
+  color: var(--color-fire-bright);
   font-weight: 600;
 }
 
@@ -127,14 +127,15 @@
   border-radius: 8px 8px 0 0;
   background: linear-gradient(
     180deg,
-    var(--color-red-hover) 0%,
-    rgba(229, 57, 70, 0.72) 100%
+    var(--color-fire-bright) 0%,
+    var(--color-fire) 55%,
+    rgba(224, 78, 9, 0.85) 100%
   );
   transition: height var(--duration-slow) var(--ease-standard);
 }
 
 .sx-bar-col.is-today .sx-bar-fill {
-  box-shadow: var(--glow-red-soft);
+  box-shadow: var(--glow-fire-soft);
 }
 
 .sx-bar-day {
@@ -175,10 +176,10 @@
 
 .sx-ring-progress {
   fill: none;
-  stroke: var(--color-red);
+  stroke: var(--color-fire);
   stroke-linecap: round;
   transition: stroke-dashoffset var(--duration-slow) var(--ease-standard);
-  filter: drop-shadow(0 0 8px rgba(229, 57, 70, 0.42));
+  filter: drop-shadow(0 0 8px rgba(255, 107, 26, 0.45));
 }
 
 .sx-ring-center {
@@ -250,7 +251,7 @@
   background: linear-gradient(
     90deg,
     var(--color-silver) 0%,
-    var(--color-red) 100%
+    var(--color-fire) 100%
   );
   transition: width var(--duration-slow) var(--ease-standard);
 }
