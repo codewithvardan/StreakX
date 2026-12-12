@@ -1,0 +1,242 @@
+export function getLocalDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function shiftDateKey(dateKey, deltaDays) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  const shifted = new Date(year, month - 1, day + deltaDays);
+  return getLocalDateKey(shifted);
+}
+
+export function formatDayShort(dateKey) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  return new Intl.DateTimeFormat("en-US", { weekday: "short" }).format(date);
+}
+
+export function formatReadableDate(dateKey) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  }).format(date);
+}
+
+function buildPastDateRange(todayKey, daysBackCount) {
+  const dates = [];
+  for (let i = daysBackCount; i >= 1; i -= 1) {
+    dates.push(shiftDateKey(todayKey, -i));
+  }
+  return dates;
+}
+
+export function createDefaultHabits(todayKey = getLocalDateKey()) {
+  return [
+    {
+      id: "habit-meditate",
+      name: "Morning Stillness",
+      category: "Mindfulness",
+      schedule: "Daily • 15 min",
+      completedDates: buildPastDateRange(todayKey, 5),
+      bestStreak: 12,
+      legacyStreakOffset: 0,
+      legacyAnchorDate: null,
+    },
+    {
+      id: "habit-deep-work",
+      name: "Deep Focus Sprint",
+      category: "Deep Work",
+      schedule: "Daily • 90 min",
+      completedDates: buildPastDateRange(todayKey, 3),
+      bestStreak: 9,
+      legacyStreakOffset: 0,
+      legacyAnchorDate: null,
+    },
+    {
+      id: "habit-movement",
+      name: "Strength & Mobility",
+      category: "Fitness",
+      schedule: "Daily • 40 min",
+      completedDates: [shiftDateKey(todayKey, -3), shiftDateKey(todayKey, -2)],
+      bestStreak: 7,
+      legacyStreakOffset: 0,
+      legacyAnchorDate: null,
+    },
+    {
+      id: "habit-hydration",
+      name: "Evening Wind-Down",
+      category: "Health",
+      schedule: "Daily • 10:00 PM",
+      completedDates: [shiftDateKey(todayKey, -1)],
+      bestStreak: 6,
+      legacyStreakOffset: 0,
+      legacyAnchorDate: null,
+    },
+  ];
+}
+
+export function normalizeHabit(rawHabit, todayKey = getLocalDateKey()) {
+  if (!rawHabit || typeof rawHabit !== "object") return null;
+
+  if (Array.isArray(rawHabit.completedDates)) {
+    const cleanDates = Array.from(
+      new Set(rawHabit.completedDates.filter((d) => typeof d === "string"))
+    ).sort();
+
+    return {
+      id: rawHabit.id || `habit-${Date.now()}`,
+      name: rawHabit.name || "Untitled Habit",
+      category: rawHabit.category || "Health",
+      schedule: rawHabit.schedule || "Daily",
+      completedDates: cleanDates,
+      bestStreak: Math.max(0, Number(rawHabit.bestStreak) || 0),
+      legacyStreakOffset: Number.isFinite(rawHabit.legacyStreakOffset)
+        ? rawHabit.legacyStreakOffset
+        : 0,
+      legacyAnchorDate: rawHabit.legacyAnchorDate || null,
+    };
+  }
+
+  // Migrate legacy habit objects (which only tracked completedToday boolean)
+  // so yesterday's completion is preserved and today starts fresh & unmarked.
+  const yesterdayKey = shiftDateKey(todayKey, -1);
+  const wasCompletedPreviously = Boolean(rawHabit.completedToday);
+  const legacyStreak = Math.max(0, Number(rawHabit.streak) || 0);
+  const bestStreak = Math.max(
+    Number(rawHabit.bestStreak) || 0,
+    legacyStreak
+  );
+
+  return {
+    id: rawHabit.id || `habit-${Date.now()}`,
+    name: rawHabit.name || "Untitled Habit",
+    category: rawHabit.category || "Health",
+    schedule: rawHabit.schedule || "Daily",
+    completedDates: wasCompletedPreviously ? [yesterdayKey] : [],
+    bestStreak,
+    legacyStreakOffset: wasCompletedPreviously
+      ? Math.max(0, legacyStreak - 1)
+      : 0,
+    legacyAnchorDate: wasCompletedPreviously ? yesterdayKey : null,
+  };
+}
+
+export function computeHabitStats(habit, todayKey = getLocalDateKey()) {
+  const dateSet = new Set(habit.completedDates || []);
+  const completedToday = dateSet.has(todayKey);
+  const yesterdayKey = shiftDateKey(todayKey, -1);
+  const completedYesterday = dateSet.has(yesterdayKey);
+
+  let cursor = completedToday
+    ? todayKey
+    : completedYesterday
+      ? yesterdayKey
+      : null;
+
+  let streak = 0;
+  let appliedLegacyOffset = false;
+
+  while (cursor && dateSet.has(cursor)) {
+    streak += 1;
+    if (
+      !appliedLegacyOffset &&
+      habit.legacyAnchorDate &&
+      cursor === habit.legacyAnchorDate
+    ) {
+      streak += habit.legacyStreakOffset || 0;
+      appliedLegacyOffset = true;
+    }
+    cursor = shiftDateKey(cursor, -1);
+  }
+
+  const bestStreak = Math.max(habit.bestStreak || 0, streak);
+
+  return {
+    ...habit,
+    completedToday,
+    completedYesterday,
+    streak,
+    bestStreak,
+  };
+}
+
+export function toggleHabitCompletion(habit, dateKey = getLocalDateKey()) {
+  const dateSet = new Set(habit.completedDates || []);
+  if (dateSet.has(dateKey)) {
+    dateSet.delete(dateKey);
+  } else {
+    dateSet.add(dateKey);
+  }
+
+  const nextDates = Array.from(dateSet).sort();
+  const updated = {
+    ...habit,
+    completedDates: nextDates,
+  };
+
+  const { streak, bestStreak } = computeHabitStats(updated, dateKey);
+  return {
+    ...updated,
+    bestStreak: Math.max(bestStreak, streak),
+  };
+}
+
+export function buildWeeklyHistory(habits, todayKey = getLocalDateKey()) {
+  const target = Math.max(habits.length, 1);
+
+  return Array.from({ length: 7 }, (_, idx) => {
+    const offset = idx - 6;
+    const dateKey = shiftDateKey(todayKey, offset);
+    const completed = habits.reduce((count, habit) => {
+      const dates = habit.completedDates || [];
+      return count + (dates.includes(dateKey) ? 1 : 0);
+    }, 0);
+
+    return {
+      dateKey,
+      label: formatDayShort(dateKey),
+      completed: Math.min(completed, target),
+      target,
+      isToday: offset === 0,
+    };
+  });
+}
+
+export function loadStoredHabits(userId, todayKey = getLocalDateKey()) {
+  try {
+    const raw = localStorage.getItem(`streakx_habits_${userId}`);
+    if (!raw) {
+      const defaults = createDefaultHabits(todayKey);
+      saveStoredHabits(userId, defaults);
+      return defaults;
+    }
+
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return createDefaultHabits(todayKey);
+    }
+
+    const normalized = parsed
+      .map((item) => normalizeHabit(item, todayKey))
+      .filter(Boolean);
+
+    // Persist migrated format once so yesterday's state stays anchored
+    saveStoredHabits(userId, normalized);
+    return normalized;
+  } catch {
+    return createDefaultHabits(todayKey);
+  }
+}
+
+export function saveStoredHabits(userId, habits) {
+  try {
+    localStorage.setItem(`streakx_habits_${userId}`, JSON.stringify(habits));
+  } catch {
+    // Ignore storage quota errors gracefully
+  }
+}
