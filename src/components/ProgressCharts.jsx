@@ -56,7 +56,7 @@ function ProgressCharts({ habits, weeklyHistory }) {
 
             return (
               <div
-                key={day.label}
+                key={day.dateKey || day.label}
                 className={`sx-bar-col ${isToday ? "is-today" : ""}`}
               >
                 <span className="sx-bar-value">

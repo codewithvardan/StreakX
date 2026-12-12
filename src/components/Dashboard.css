@@ -352,6 +352,14 @@
   color: var(--text-secondary);
 }
 
+.sx-habit-day-status {
+  color: var(--color-silver);
+}
+
+.sx-habit-card.is-completed .sx-habit-day-status {
+  color: var(--color-fire-ember);
+}
+
 .sx-habit-footer {
   display: flex;
   align-items: center;

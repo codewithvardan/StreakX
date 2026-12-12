@@ -1,5 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { signOut } from "../lib/auth";
+import {
+  buildWeeklyHistory,
+  computeHabitStats,
+  formatReadableDate,
+  getLocalDateKey,
+  loadStoredHabits,
+  saveStoredHabits,
+  toggleHabitCompletion,
+} from "../lib/habits";
 import HabitModal from "./HabitModal";
 import {
   CheckCircleIcon,
@@ -14,76 +23,39 @@ import Navbar from "./Navbar";
 import ProgressCharts from "./ProgressCharts";
 import "./Dashboard.css";
 
-const DEFAULT_HABITS = [
-  {
-    id: "habit-meditate",
-    name: "Morning Stillness",
-    category: "Mindfulness",
-    schedule: "Daily • 15 min",
-    streak: 12,
-    bestStreak: 18,
-    completedToday: true,
-  },
-  {
-    id: "habit-deep-work",
-    name: "Deep Focus Sprint",
-    category: "Deep Work",
-    schedule: "Daily • 90 min",
-    streak: 7,
-    bestStreak: 14,
-    completedToday: true,
-  },
-  {
-    id: "habit-movement",
-    name: "Strength & Mobility",
-    category: "Fitness",
-    schedule: "Daily • 40 min",
-    streak: 5,
-    bestStreak: 11,
-    completedToday: false,
-  },
-  {
-    id: "habit-hydration",
-    name: "Evening Wind-Down",
-    category: "Health",
-    schedule: "Daily • 10:00 PM",
-    streak: 9,
-    bestStreak: 15,
-    completedToday: false,
-  },
-];
-
 const CATEGORIES = ["All", "Mindfulness", "Fitness", "Deep Work", "Health"];
 
-function loadStoredHabits(userId) {
-  try {
-    const raw = localStorage.getItem(`streakx_habits_${userId}`);
-    if (!raw) return DEFAULT_HABITS;
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : DEFAULT_HABITS;
-  } catch {
-    return DEFAULT_HABITS;
-  }
-}
-
-function saveStoredHabits(userId, habits) {
-  try {
-    localStorage.setItem(`streakx_habits_${userId}`, JSON.stringify(habits));
-  } catch {
-    // Ignore storage quota errors gracefully
-  }
-}
-
 function Dashboard({ user }) {
+  const [todayKey, setTodayKey] = useState(() => getLocalDateKey());
   const [activeTab, setActiveTab] = useState("overview");
   const [categoryFilter, setCategoryFilter] = useState("All");
-  const [habits, setHabits] = useState(() => loadStoredHabits(user.id));
+  const [rawHabits, setRawHabits] = useState(() =>
+    loadStoredHabits(user.id, getLocalDateKey())
+  );
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [actionError, setActionError] = useState("");
 
+  // Automatically roll over to a fresh day when the date changes or tab regains focus
+  useEffect(() => {
+    function syncDate() {
+      const latestKey = getLocalDateKey();
+      setTodayKey((prev) => (prev === latestKey ? prev : latestKey));
+    }
+
+    window.addEventListener("focus", syncDate);
+    document.addEventListener("visibilitychange", syncDate);
+    const intervalId = window.setInterval(syncDate, 60_000);
+
+    return () => {
+      window.removeEventListener("focus", syncDate);
+      document.removeEventListener("visibilitychange", syncDate);
+      window.clearInterval(intervalId);
+    };
+  }, []);
+
   function updateHabits(updater) {
-    setHabits((prev) => {
+    setRawHabits((prev) => {
       const next = typeof updater === "function" ? updater(prev) : updater;
       saveStoredHabits(user.id, next);
       return next;
@@ -92,20 +64,9 @@ function Dashboard({ user }) {
 
   function handleToggleHabit(habitId) {
     updateHabits((prev) =>
-      prev.map((habit) => {
-        if (habit.id !== habitId) return habit;
-        const nextCompleted = !habit.completedToday;
-        const nextStreak = nextCompleted
-          ? habit.streak + 1
-          : Math.max(0, habit.streak - 1);
-        const nextBest = Math.max(habit.bestStreak, nextStreak);
-        return {
-          ...habit,
-          completedToday: nextCompleted,
-          streak: nextStreak,
-          bestStreak: nextBest,
-        };
-      })
+      prev.map((habit) =>
+        habit.id === habitId ? toggleHabitCompletion(habit, todayKey) : habit
+      )
     );
   }
 
@@ -115,9 +76,10 @@ function Dashboard({ user }) {
       name,
       category,
       schedule,
-      streak: 0,
+      completedDates: [],
       bestStreak: 0,
-      completedToday: false,
+      legacyStreakOffset: 0,
+      legacyAnchorDate: null,
     };
     updateHabits((prev) => [newHabit, ...prev]);
   }
@@ -129,14 +91,10 @@ function Dashboard({ user }) {
   function handleCompleteRemaining() {
     updateHabits((prev) =>
       prev.map((habit) => {
-        if (habit.completedToday) return habit;
-        const nextStreak = habit.streak + 1;
-        return {
-          ...habit,
-          completedToday: true,
-          streak: nextStreak,
-          bestStreak: Math.max(habit.bestStreak, nextStreak),
-        };
+        const stats = computeHabitStats(habit, todayKey);
+        return stats.completedToday
+          ? habit
+          : toggleHabitCompletion(habit, todayKey);
       })
     );
   }
@@ -151,6 +109,11 @@ function Dashboard({ user }) {
       setSigningOut(false);
     }
   }
+
+  const habits = useMemo(
+    () => rawHabits.map((habit) => computeHabitStats(habit, todayKey)),
+    [rawHabits, todayKey]
+  );
 
   const metrics = useMemo(() => {
     const total = habits.length;
@@ -168,27 +131,10 @@ function Dashboard({ user }) {
     return { total, completed, currentStreak, longestStreak, completionRate };
   }, [habits]);
 
-  const weeklyHistory = useMemo(() => {
-    const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const todayIndex = new Date().getDay();
-    const target = Math.max(habits.length, 1);
-    const historicalRatios = [0.75, 0.5, 1, 0.75, 0.75, 1];
-
-    return Array.from({ length: 7 }, (_, offset) => {
-      const idx = (todayIndex - (6 - offset) + 7) % 7;
-      const isToday = offset === 6;
-      const completed = isToday
-        ? metrics.completed
-        : Math.max(1, Math.round(target * historicalRatios[offset]));
-
-      return {
-        label: dayNames[idx],
-        completed: Math.min(completed, target),
-        target,
-        isToday,
-      };
-    });
-  }, [habits.length, metrics.completed]);
+  const weeklyHistory = useMemo(
+    () => buildWeeklyHistory(rawHabits, todayKey),
+    [rawHabits, todayKey]
+  );
 
   const filteredHabits = useMemo(() => {
     if (categoryFilter === "All") return habits;
@@ -201,13 +147,10 @@ function Dashboard({ user }) {
     return handle.charAt(0).toUpperCase() + handle.slice(1);
   }, [user]);
 
-  const formattedDate = useMemo(() => {
-    return new Intl.DateTimeFormat("en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-    }).format(new Date());
-  }, []);
+  const formattedDate = useMemo(
+    () => formatReadableDate(todayKey),
+    [todayKey]
+  );
 
   const hasRemaining = metrics.completed < metrics.total;
 
@@ -375,6 +318,12 @@ function Dashboard({ user }) {
               <div className="sx-habits-grid">
                 {filteredHabits.map((habit) => {
                   const isDone = habit.completedToday;
+                  const yesterdayNote = isDone
+                    ? "Completed today"
+                    : habit.completedYesterday
+                      ? "Done yesterday • Fresh for today"
+                      : "Fresh for today";
+
                   return (
                     <article
                       key={habit.id}
@@ -403,7 +352,10 @@ function Dashboard({ user }) {
 
                       <div className="sx-habit-body">
                         <h3 className="sx-habit-name">{habit.name}</h3>
-                        <p className="sx-habit-schedule">{habit.schedule}</p>
+                        <p className="sx-habit-schedule">
+                          {habit.schedule} &middot;{" "}
+                          <span className="sx-habit-day-status">{yesterdayNote}</span>
+                        </p>
                       </div>
 
                       <div className="sx-habit-footer">
@@ -425,7 +377,7 @@ function Dashboard({ user }) {
                           <span className="sx-complete-check" aria-hidden="true">
                             <CheckIcon size={13} />
                           </span>
-                          <span>{isDone ? "Completed" : "Mark Done"}</span>
+                          <span>{isDone ? "Completed Today" : "Mark Today"}</span>
                         </button>
                       </div>
                     </article>
