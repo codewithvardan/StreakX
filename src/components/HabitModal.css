@@ -6,38 +6,16 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-4);
-  background: rgba(4, 4, 6, 0.76);
+  background: rgba(5, 3, 9, 0.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  animation: backdropFadeIn var(--duration-fast) var(--ease-standard) both;
 }
 
 .sx-modal {
   width: 100%;
-  max-width: 460px;
+  max-width: 470px;
   padding: var(--space-8);
-  border-radius: var(--radius-xl);
-  animation: modalSlideIn var(--duration-base) var(--ease-standard) both;
-}
-
-@keyframes backdropFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes modalSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  border-top: 3px solid var(--color-marigold);
 }
 
 .sx-modal-header {
@@ -48,9 +26,17 @@
   margin-bottom: var(--space-6);
 }
 
+.sx-modal-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--color-marigold);
+  margin-bottom: 6px;
+}
+
 .sx-modal-title {
-  font-size: 1.25rem;
-  color: var(--color-silver-bright);
+  font-size: 1.35rem;
+  color: var(--text-primary);
 }
 
 .sx-modal-subtitle {
@@ -67,8 +53,8 @@
   height: 34px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  background: var(--glass-tint-silver);
-  color: var(--color-silver-muted);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
   cursor: pointer;
   flex-shrink: 0;
   transition:
@@ -78,9 +64,9 @@
 }
 
 .sx-modal-close:hover {
-  background: var(--glass-tint-silver-hover);
-  border-color: var(--border-glass-strong);
-  color: var(--color-silver-bright);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
 .sx-modal-form {
@@ -95,8 +81,8 @@
 }
 
 .sx-select option {
-  background: var(--color-black-elevated);
-  color: var(--color-silver-bright);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
 }
 
 .sx-modal-actions {

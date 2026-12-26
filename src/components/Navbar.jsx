@@ -1,9 +1,10 @@
+import { motion } from "framer-motion";
 import { LogOutIcon, StreakBoltIcon } from "./Icons";
 import "./Navbar.css";
 
 const NAV_ITEMS = [
   { id: "overview", label: "Dashboard" },
-  { id: "habits", label: "Habits" },
+  { id: "habits", label: "Challenges" },
   { id: "analytics", label: "Analytics" },
 ];
 
@@ -25,6 +26,7 @@ function Navbar({ activeTab, onTabChange, userEmail, onSignOut, signingOut }) {
           <span className="sx-nav-wordmark">
             STREAK<span>X</span>
           </span>
+          <span className="sx-nav-motto">NO EXCUSES</span>
         </a>
 
         <nav className="sx-nav-links" aria-label="Primary navigation">
@@ -38,8 +40,15 @@ function Navbar({ activeTab, onTabChange, userEmail, onSignOut, signingOut }) {
                 className={`sx-nav-link ${isActive ? "is-active" : ""}`}
                 onClick={() => onTabChange(item.id)}
               >
-                <span>{item.label}</span>
-                {isActive && <span className="sx-nav-indicator" aria-hidden="true" />}
+                <span className="sx-nav-link-label">{item.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="sx-nav-indicator"
+                    className="sx-nav-indicator"
+                    transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             );
           })}
@@ -52,15 +61,17 @@ function Navbar({ activeTab, onTabChange, userEmail, onSignOut, signingOut }) {
               <span className="sx-user-email">{userEmail}</span>
             </span>
           )}
-          <button
+          <motion.button
             type="button"
             className="btn btn-secondary sx-signout-btn"
             onClick={onSignOut}
             disabled={signingOut}
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.97 }}
           >
             <LogOutIcon size={15} />
-            <span>{signingOut ? "Signing out..." : "Sign Out"}</span>
-          </button>
+            <span>{signingOut ? "Exiting..." : "Sign Out"}</span>
+          </motion.button>
         </div>
       </div>
     </header>

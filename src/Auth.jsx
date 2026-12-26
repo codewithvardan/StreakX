@@ -1,6 +1,14 @@
+import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
+import { StreakBoltIcon } from "./components/Icons";
 import { signUp, signIn } from "./lib/auth";
 import "./Auth.css";
+
+const PILLARS = [
+  "Discipline over motivation.",
+  "Consistency over perfection.",
+  "Nobody is coming. Show up for yourself.",
+];
 
 function Auth() {
   const [isLogin, setIsLogin] = useState(true);
@@ -41,155 +49,232 @@ function Auth() {
     }
   }
 
-  function handleToggleMode() {
-    setIsLogin(!isLogin);
+  function handleModeSelect(loginMode) {
+    if (isLogin === loginMode) return;
+    setIsLogin(loginMode);
     setMessage("");
     setError("");
   }
 
   return (
-    <main className="auth-container">
-      <div className="auth-ambient" aria-hidden="true">
-        <span className="auth-orb auth-orb--silver" />
-        <span className="auth-orb auth-orb--fire" />
-      </div>
-
-      <section className="auth-card glass-panel-elevated" aria-labelledby="auth-heading">
-        <header className="auth-header">
-          <div className="auth-brand" aria-label="StreakX">
+    <main className="auth-stage">
+      <motion.div
+        className="auth-layout"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <section className="auth-manifesto" aria-label="StreakX Identity">
+          <div className="auth-brand">
             <span className="auth-brand-mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M13.5 2L5 13.5h6.5L10.5 22 19 10.5h-6.5L13.5 2z"
-                  fill="currentColor"
-                />
-              </svg>
+              <StreakBoltIcon size={20} />
             </span>
-            <h1 className="auth-logo">
+            <span className="auth-logo">
               STREAK<span>X</span>
-            </h1>
-          </div>
-
-          <p className="auth-subtitle">
-            Build habits. Stay consistent. Keep your streak alive.
-          </p>
-        </header>
-
-        <div className="auth-mode-tabs" role="tablist" aria-label="Authentication mode">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={isLogin}
-            className={`auth-mode-tab ${isLogin ? "is-active" : ""}`}
-            onClick={() => {
-              if (!isLogin) handleToggleMode();
-            }}
-          >
-            Login
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={!isLogin}
-            className={`auth-mode-tab ${!isLogin ? "is-active" : ""}`}
-            onClick={() => {
-              if (isLogin) handleToggleMode();
-            }}
-          >
-            Sign Up
-          </button>
-        </div>
-
-        <h2 id="auth-heading" className="auth-heading">
-          {isLogin ? "Welcome Back!" : "Create Account"}
-        </h2>
-
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <div className="field-group">
-            <label className="field-label" htmlFor="auth-email">
-              Email
-            </label>
-            <input
-              id="auth-email"
-              className="glass-input"
-              type="email"
-              autoComplete="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="field-group">
-            <label className="field-label" htmlFor="auth-password">
-              Password
-            </label>
-            <input
-              id="auth-password"
-              className="glass-input"
-              type="password"
-              autoComplete={isLogin ? "current-password" : "new-password"}
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              minLength={6}
-              required
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="btn btn-primary auth-submit"
-            disabled={loading}
-          >
-            {loading ? "Please wait..." : isLogin ? "Login" : "Sign Up"}
-          </button>
-        </form>
-
-        {message && (
-          <div className="status-banner status-banner--success auth-status" role="status">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M20 6L9 17l-5-5"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span>{message}</span>
-          </div>
-        )}
-
-        {error && (
-          <div className="status-banner status-banner--error auth-status" role="alert">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
-              <path
-                d="M12 8v5m0 3h.01"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-            <span>
-              <strong>Error:</strong> {error}
             </span>
           </div>
-        )}
 
-        <p className="auth-toggle-text">
-          {isLogin ? "Don't have an account?" : "Already have an account?"}
-          <button
-            type="button"
-            className="auth-toggle-button"
-            onClick={handleToggleMode}
-          >
-            {isLogin ? "Sign Up" : "Login"}
-          </button>
-        </p>
-      </section>
+          <p className="auth-eyebrow">NO EXCUSES. JUST CONSISTENCY.</p>
+
+          <h1 className="auth-hero-title">
+            LOCK IN.
+            <br />
+            STAY DISCIPLINED.
+            <br />
+            <span>KEEP SHOWING UP.</span>
+          </h1>
+
+          <p className="auth-hero-copy">
+            Stop waiting for the right mood. Build daily accountability, forge
+            unbroken streaks, and turn effort into an unfair advantage.
+          </p>
+
+          <ul className="auth-pillars">
+            {PILLARS.map((line, index) => (
+              <motion.li
+                key={line}
+                className="auth-pillar"
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  delay: 0.14 + index * 0.08,
+                  duration: 0.35,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                <span className="auth-pillar-dot" aria-hidden="true" />
+                <span>{line}</span>
+              </motion.li>
+            ))}
+          </ul>
+        </section>
+
+        <section
+          className="auth-card surface-card-elevated"
+          aria-labelledby="auth-heading"
+        >
+          <div className="auth-mode-tabs" role="tablist" aria-label="Authentication mode">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isLogin}
+              className={`auth-mode-tab ${isLogin ? "is-active" : ""}`}
+              onClick={() => handleModeSelect(true)}
+            >
+              {isLogin && (
+                <motion.span
+                  layoutId="auth-mode-pill"
+                  className="auth-mode-pill"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                />
+              )}
+              <span className="auth-mode-label">Login</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={!isLogin}
+              className={`auth-mode-tab ${!isLogin ? "is-active" : ""}`}
+              onClick={() => handleModeSelect(false)}
+            >
+              {!isLogin && (
+                <motion.span
+                  layoutId="auth-mode-pill"
+                  className="auth-mode-pill"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                />
+              )}
+              <span className="auth-mode-label">Sign Up</span>
+            </button>
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={isLogin ? "login-head" : "signup-head"}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+            >
+              <h2 id="auth-heading" className="auth-heading">
+                {isLogin ? "Welcome Back." : "Commit Today."}
+              </h2>
+              <p className="auth-card-sub">
+                {isLogin
+                  ? "Step back into your routine and protect your streak."
+                  : "Create your account and start counting days that matter."}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+
+          <form className="auth-form" onSubmit={handleSubmit}>
+            <div className="field-group">
+              <label className="field-label" htmlFor="auth-email">
+                Email
+              </label>
+              <input
+                id="auth-email"
+                className="sx-input"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="field-group">
+              <label className="field-label" htmlFor="auth-password">
+                Password
+              </label>
+              <input
+                id="auth-password"
+                className="sx-input"
+                type="password"
+                autoComplete={isLogin ? "current-password" : "new-password"}
+                placeholder="Minimum 6 characters"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                minLength={6}
+                required
+              />
+            </div>
+
+            <motion.button
+              type="submit"
+              className="btn btn-primary auth-submit"
+              disabled={loading}
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              {loading
+                ? "Locking In..."
+                : isLogin
+                  ? "Enter Dashboard"
+                  : "Start My Streak"}
+            </motion.button>
+          </form>
+
+          <AnimatePresence>
+            {message && (
+              <motion.div
+                className="status-banner status-banner--success auth-status"
+                role="status"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M20 6L9 17l-5-5"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>{message}</span>
+              </motion.div>
+            )}
+
+            {error && (
+              <motion.div
+                className="status-banner status-banner--error auth-status"
+                role="alert"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
+                  <path
+                    d="M12 8v5m0 3h.01"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span>
+                  <strong>Error:</strong> {error}
+                </span>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <p className="auth-toggle-text">
+            {isLogin ? "New to StreakX?" : "Already tracking streaks?"}
+            <button
+              type="button"
+              className="auth-toggle-button"
+              onClick={() => handleModeSelect(!isLogin)}
+            >
+              {isLogin ? "Create Account" : "Sign In"}
+            </button>
+          </p>
+        </section>
+      </motion.div>
     </main>
   );
 }

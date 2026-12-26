@@ -1,3 +1,4 @@
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Auth from "./Auth";
 import Dashboard from "./components/Dashboard";
@@ -45,20 +46,56 @@ function App() {
     };
   }, []);
 
-  if (checkingSession) {
-    return (
-      <main className="app-loading" aria-busy="true" aria-live="polite">
-        <div className="glass-panel app-loading-card">
-          <span className="app-loading-mark" aria-hidden="true">
-            <StreakBoltIcon size={20} />
-          </span>
-          <p className="app-loading-text">Loading StreakX...</p>
-        </div>
-      </main>
-    );
-  }
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="sx-atmosphere" aria-hidden="true">
+        <span className="sx-atmosphere-glow sx-atmosphere-glow--aubergine" />
+        <span className="sx-atmosphere-glow sx-atmosphere-glow--amber" />
+      </div>
 
-  return session?.user ? <Dashboard user={session.user} /> : <Auth />;
+      <AnimatePresence mode="wait">
+        {checkingSession ? (
+          <motion.main
+            key="loading"
+            className="app-loading"
+            aria-busy="true"
+            aria-live="polite"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div className="surface-card app-loading-card">
+              <span className="app-loading-mark" aria-hidden="true">
+                <StreakBoltIcon size={22} />
+              </span>
+              <p className="app-loading-text">LOCKING IN...</p>
+            </div>
+          </motion.main>
+        ) : session?.user ? (
+          <motion.div
+            key={`dashboard-${session.user.id}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <Dashboard user={session.user} />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="auth"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <Auth />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </MotionConfig>
+  );
 }
 
 export default App;
