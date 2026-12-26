@@ -186,6 +186,25 @@ export function toggleHabitCompletion(habit, dateKey = getLocalDateKey()) {
   };
 }
 
+export function updateHabitDetails(habit, { name, category, schedule }) {
+  return {
+    ...habit,
+    name: name.trim() || habit.name,
+    category: category || habit.category,
+    schedule: schedule.trim() || "Daily",
+  };
+}
+
+export function getTotalCompletedDays(habits) {
+  const uniqueDays = new Set();
+  for (const habit of habits) {
+    for (const dateKey of habit.completedDates || []) {
+      uniqueDays.add(dateKey);
+    }
+  }
+  return uniqueDays.size;
+}
+
 export function buildWeeklyHistory(habits, todayKey = getLocalDateKey()) {
   const target = Math.max(habits.length, 1);
 
@@ -202,6 +221,48 @@ export function buildWeeklyHistory(habits, todayKey = getLocalDateKey()) {
       label: formatDayShort(dateKey),
       completed: Math.min(completed, target),
       target,
+      isToday: offset === 0,
+    };
+  });
+}
+
+export function buildMonthlyHeatmap(
+  habits,
+  todayKey = getLocalDateKey(),
+  daysCount = 28
+) {
+  const target = habits.length;
+
+  return Array.from({ length: daysCount }, (_, idx) => {
+    const offset = idx - (daysCount - 1);
+    const dateKey = shiftDateKey(todayKey, offset);
+    const completed = habits.reduce((count, habit) => {
+      const dates = habit.completedDates || [];
+      return count + (dates.includes(dateKey) ? 1 : 0);
+    }, 0);
+
+    const ratio = target > 0 ? completed / target : 0;
+    let level = 0;
+    if (completed > 0) {
+      if (ratio >= 1) level = 4;
+      else if (ratio >= 0.7) level = 3;
+      else if (ratio >= 0.4) level = 2;
+      else level = 1;
+    }
+
+    const [year, month, day] = dateKey.split("-").map(Number);
+    const formatted = new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+    }).format(new Date(year, month - 1, day));
+
+    return {
+      dateKey,
+      formatted,
+      dayNumber: day,
+      completed,
+      target,
+      level,
       isToday: offset === 0,
     };
   });
