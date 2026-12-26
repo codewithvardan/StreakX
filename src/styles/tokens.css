@@ -1,95 +1,81 @@
 /* ==========================================================================
-   STREAKX DESIGN SYSTEM TOKENS — OBSIDIAN BLACK, SILVER & FIRE ORANGE GLASS
+   STREAKX DESIGN TOKENS — NO EXCUSES. JUST CONSISTENCY.
+   Deep Aubergine + Obsidian surfaces with Electric Marigold & Amber highlights
    ========================================================================== */
 
 :root {
-  /* Core Palette */
-  --color-black-deep: #070709;
-  --color-black-surface: #101116;
-  --color-black-elevated: #171921;
-  --color-silver: #DCE4EA;
-  --color-silver-bright: #F1F5F9;
-  --color-silver-muted: #98A3B0;
-  --color-fire: #FF6B1A;
-  --color-fire-bright: #FF8A3D;
-  --color-fire-deep: #E04E09;
-  --color-fire-ember: #FFB26B;
+  /* Core Surfaces (Almost-black & Deep Aubergine) */
+  --bg-void: #07050A;
+  --bg-obsidian: #0D0914;
+  --bg-surface: #140E1E;
+  --bg-surface-raised: #1B1328;
+  --bg-surface-elevated: #221733;
+  --bg-aubergine: #2A163E;
+  --bg-nav: rgba(10, 7, 15, 0.84);
+  --bg-input: #0B0811;
+  --bg-input-focus: #120C1C;
 
-  /* Semantic Text */
-  --text-primary: var(--color-silver);
-  --text-strong: var(--color-silver-bright);
-  --text-secondary: var(--color-silver-muted);
-  --text-muted: rgba(152, 163, 176, 0.72);
-  --text-on-fire: #0A080C;
+  /* Electric Marigold & Amber Highlights */
+  --color-marigold: #F5B942;
+  --color-amber: #FFA726;
+  --color-amber-deep: #D97706;
+  --color-gold-flash: #FFE082;
+  --color-lavender: #B9A6CC;
 
-  /* Translucent Glass Surfaces */
-  --bg-canvas: var(--color-black-deep);
-  --glass-nav-bg: rgba(10, 11, 15, 0.74);
-  --glass-bg-subtle: rgba(18, 19, 25, 0.48);
-  --glass-bg: rgba(18, 20, 26, 0.62);
-  --glass-bg-elevated: rgba(22, 24, 32, 0.76);
-  --glass-tint-silver: rgba(220, 228, 234, 0.06);
-  --glass-tint-silver-hover: rgba(220, 228, 234, 0.12);
-  --glass-input-bg: rgba(10, 11, 15, 0.64);
-  --glass-input-bg-focus: rgba(14, 15, 20, 0.85);
+  /* High-Contrast Typography */
+  --text-primary: #F5F3F8;
+  --text-secondary: #B2A6C4;
+  --text-muted: #7C7090;
+  --text-on-accent: #09060D;
 
-  /* Accent Surfaces */
-  --fire-soft: rgba(255, 107, 26, 0.14);
-  --fire-medium: rgba(255, 107, 26, 0.25);
-  --silver-soft: rgba(220, 228, 234, 0.10);
+  /* Accent Tints */
+  --accent-soft: rgba(245, 185, 66, 0.12);
+  --accent-medium: rgba(245, 185, 66, 0.22);
+  --lavender-soft: rgba(185, 166, 204, 0.12);
 
-  /* Status Colors (paired with icons/text, never color-only) */
-  --status-success-text: #D1FAE5;
-  --status-success-bg: rgba(52, 211, 153, 0.12);
-  --status-success-border: rgba(52, 211, 153, 0.38);
+  /* Semantic Status (always paired with icons/text) */
+  --status-success-text: #FFE082;
+  --status-success-bg: rgba(245, 185, 66, 0.13);
+  --status-success-border: rgba(245, 185, 66, 0.45);
   --status-error-text: #FECDD3;
-  --status-error-bg: rgba(244, 63, 94, 0.16);
-  --status-error-border: rgba(251, 113, 133, 0.48);
+  --status-error-bg: rgba(225, 29, 72, 0.16);
+  --status-error-border: rgba(244, 63, 94, 0.45);
 
-  /* Thin Silver & Fire Borders */
-  --border-subtle: rgba(220, 228, 234, 0.10);
-  --border-glass: rgba(220, 228, 234, 0.17);
-  --border-glass-strong: rgba(220, 228, 234, 0.30);
-  --border-fire: rgba(255, 107, 26, 0.58);
+  /* Structural Borders */
+  --border-subtle: rgba(245, 243, 248, 0.08);
+  --border-default: rgba(245, 243, 248, 0.14);
+  --border-strong: rgba(245, 243, 248, 0.26);
+  --border-accent: rgba(245, 185, 66, 0.52);
 
-  /* Blur Levels */
-  --blur-sm: 10px;
-  --blur-md: 16px;
-  --blur-lg: 24px;
-
-  /* Soft Shadows & Restrained Fire Glows */
-  --shadow-glass:
-    0 14px 36px -10px rgba(0, 0, 0, 0.72),
-    0 2px 8px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  /* Depth Shadows & Restrained Glows */
+  --shadow-card:
+    0 18px 40px -14px rgba(0, 0, 0, 0.78),
+    0 2px 10px rgba(0, 0, 0, 0.45);
   --shadow-elevated:
-    0 24px 54px -12px rgba(0, 0, 0, 0.85),
-    0 4px 16px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  --glow-fire-soft: 0 0 24px -4px rgba(255, 107, 26, 0.34);
-  --glow-fire: 0 0 30px -2px rgba(255, 107, 26, 0.50);
+    0 28px 60px -16px rgba(0, 0, 0, 0.88),
+    0 4px 16px rgba(0, 0, 0, 0.55);
+  --glow-amber-soft: 0 0 28px -6px rgba(245, 185, 66, 0.28);
+  --glow-amber: 0 0 36px -4px rgba(255, 167, 38, 0.42);
 
-  /* Rounded Corners (16–24px for cards/surfaces) */
-  --radius-sm: 10px;
+  /* Radii */
+  --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-card: 18px;
-  --radius-lg: 22px;
-  --radius-xl: 24px;
+  --radius-card: 16px;
+  --radius-lg: 20px;
   --radius-pill: 9999px;
 
   /* Typography */
   --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 
-  /* Smooth Transitions (200–300ms) */
-  --duration-fast: 200ms;
+  /* Motion Timings */
+  --duration-fast: 180ms;
   --duration-base: 260ms;
-  --duration-slow: 300ms;
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout & Spacing */
-  --container-max: 1180px;
-  --nav-height: 72px;
+  --container-max: 1220px;
+  --nav-height: 70px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

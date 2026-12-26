@@ -14,27 +14,28 @@ html {
 body {
   margin: 0;
   min-height: 100svh;
+  position: relative;
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--text-primary);
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-void);
   background-image:
     radial-gradient(
-      780px circle at 14% 10%,
-      rgba(220, 228, 234, 0.065) 0%,
+      950px circle at 10% -5%,
+      rgba(56, 22, 86, 0.55) 0%,
       transparent 55%
     ),
     radial-gradient(
-      680px circle at 86% 14%,
-      rgba(255, 107, 26, 0.095) 0%,
-      transparent 50%
+      700px circle at 92% 4%,
+      rgba(245, 185, 66, 0.11) 0%,
+      transparent 48%
     ),
     linear-gradient(
-      170deg,
-      #0c0d11 0%,
-      #070709 60%,
-      #040406 100%
+      180deg,
+      var(--bg-obsidian) 0%,
+      var(--bg-void) 55%,
+      #050408 100%
     );
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
@@ -42,7 +43,62 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Subtle atmospheric film grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Restrained ambient spotlight drift */
+.sx-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sx-atmosphere-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  animation: atmosphereDrift 18s ease-in-out infinite alternate;
+}
+
+.sx-atmosphere-glow--aubergine {
+  width: 560px;
+  height: 560px;
+  top: -180px;
+  left: -120px;
+  background: rgba(88, 34, 134, 0.28);
+}
+
+.sx-atmosphere-glow--amber {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: -80px;
+  background: rgba(245, 185, 66, 0.10);
+  animation-delay: -6s;
+}
+
+@keyframes atmosphereDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, 18px, 0) scale(1.06);
+  }
+}
+
 #root {
+  position: relative;
+  z-index: 1;
   min-height: 100svh;
   width: 100%;
   display: flex;
@@ -54,9 +110,9 @@ h2,
 h3,
 h4 {
   margin: 0;
-  color: var(--text-strong);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 p {
@@ -72,16 +128,14 @@ textarea {
 }
 
 a {
-  color: var(--color-silver);
+  color: var(--text-primary);
 }
 
-/* Visible keyboard focus states */
 :focus-visible {
-  outline: 2px solid var(--color-fire-bright);
+  outline: 2px solid var(--color-marigold);
   outline-offset: 2px;
 }
 
-/* Screen-reader only helper */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -94,43 +148,40 @@ a {
   border: 0;
 }
 
-/* Translucent Glass Surfaces */
-.glass-panel {
+/* Layered Architectural Surfaces (selective glass only where helpful) */
+.surface-card {
   background: linear-gradient(
-    145deg,
-    rgba(24, 26, 34, 0.68) 0%,
-    rgba(11, 12, 16, 0.78) 100%
+    160deg,
+    var(--bg-surface-raised) 0%,
+    var(--bg-surface) 100%
   );
-  backdrop-filter: blur(var(--blur-md));
-  -webkit-backdrop-filter: blur(var(--blur-md));
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-glass);
+  box-shadow: var(--shadow-card);
 }
 
-.glass-panel-elevated {
+.surface-card-elevated {
   background: linear-gradient(
-    145deg,
-    rgba(28, 30, 39, 0.80) 0%,
-    rgba(12, 13, 18, 0.86) 100%
+    160deg,
+    var(--bg-surface-elevated) 0%,
+    var(--bg-surface) 100%
   );
-  backdrop-filter: blur(var(--blur-lg));
-  -webkit-backdrop-filter: blur(var(--blur-lg));
-  border: 1px solid var(--border-glass-strong);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-elevated);
 }
 
-/* Shared Buttons */
+/* Action Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 11px 20px;
+  padding: 12px 20px;
   border-radius: var(--radius-md);
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   line-height: 1.2;
   cursor: pointer;
   border: 1px solid transparent;
@@ -146,49 +197,36 @@ a {
 }
 
 .btn:disabled {
-  opacity: 0.55;
+  opacity: 0.52;
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--color-fire-bright) 0%, var(--color-fire) 100%);
-  color: var(--text-on-fire);
-  border-color: rgba(255, 138, 61, 0.85);
-  box-shadow: 0 6px 20px -6px rgba(255, 107, 26, 0.55);
+  background: linear-gradient(135deg, var(--color-marigold) 0%, var(--color-amber) 100%);
+  color: var(--text-on-accent);
+  border-color: rgba(255, 224, 130, 0.5);
+  box-shadow: 0 8px 24px -8px rgba(245, 185, 66, 0.5);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--color-fire-ember) 0%, var(--color-fire-bright) 100%);
-  transform: translateY(-1px);
-  box-shadow: var(--glow-fire);
-}
-
-.btn-primary:active:not(:disabled) {
-  background: var(--color-fire-deep);
-  transform: translateY(0);
+  background: linear-gradient(135deg, var(--color-gold-flash) 0%, var(--color-marigold) 100%);
+  box-shadow: var(--glow-amber);
 }
 
 .btn-secondary {
-  background: var(--glass-tint-silver);
-  color: var(--color-silver-bright);
-  border-color: var(--border-glass);
-  backdrop-filter: blur(var(--blur-sm));
-  -webkit-backdrop-filter: blur(var(--blur-sm));
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  border-color: var(--border-default);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--glass-tint-silver-hover);
-  border-color: var(--border-glass-strong);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--border-strong);
 }
 
-.btn-secondary:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-/* Glass Form Controls */
+/* Form Controls */
 .field-group {
   display: flex;
   flex-direction: column;
@@ -196,50 +234,44 @@ a {
 }
 
 .field-label {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-silver);
-  letter-spacing: 0.01em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
 }
 
-.glass-input {
+.sx-input {
   width: 100%;
-  padding: 12px 14px;
+  padding: 13px 15px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-glass);
-  background: var(--glass-input-bg);
-  color: var(--color-silver-bright);
+  border: 1px solid var(--border-default);
+  background: var(--bg-input);
+  color: var(--text-primary);
   font-size: 0.95rem;
-  backdrop-filter: blur(var(--blur-sm));
-  -webkit-backdrop-filter: blur(var(--blur-sm));
+  font-weight: 500;
   transition:
     border-color var(--duration-fast) var(--ease-standard),
     background-color var(--duration-fast) var(--ease-standard),
     box-shadow var(--duration-fast) var(--ease-standard);
 }
 
-.glass-input::placeholder {
+.sx-input::placeholder {
   color: var(--text-muted);
 }
 
-.glass-input:hover:not(:disabled) {
-  border-color: var(--border-glass-strong);
+.sx-input:hover:not(:disabled) {
+  border-color: var(--border-strong);
 }
 
-.glass-input:focus {
+.sx-input:focus {
   outline: none;
-  border-color: var(--color-fire);
-  background: var(--glass-input-bg-focus);
-  box-shadow: 0 0 0 3px rgba(255, 107, 26, 0.22);
+  border-color: var(--color-marigold);
+  background: var(--bg-input-focus);
+  box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.22);
 }
 
-.glass-input:focus-visible {
-  outline: none;
-  border-color: var(--color-fire);
-  box-shadow: 0 0 0 3px rgba(255, 107, 26, 0.30);
-}
-
-/* Status Banner (non-color-only feedback) */
+/* Status Banner */
 .status-banner {
   display: flex;
   align-items: flex-start;
@@ -247,6 +279,7 @@ a {
   padding: 12px 14px;
   border-radius: var(--radius-md);
   font-size: 0.875rem;
+  font-weight: 500;
   line-height: 1.45;
   border: 1px solid transparent;
 }
@@ -268,10 +301,13 @@ a {
   color: var(--status-error-text);
 }
 
-/* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .sx-atmosphere-glow {
+    animation: none !important;
   }
 
   *,
