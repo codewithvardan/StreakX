@@ -14,6 +14,7 @@ import {
   updateHabitDetails,
 } from "../lib/habits";
 import AnimatedCounter from "./AnimatedCounter";
+import ContributionGraph from "./ContributionGraph";
 import HabitModal from "./HabitModal";
 import {
   AwardIcon,
@@ -499,6 +500,18 @@ function Dashboard({ user }) {
                   </article>
                 </div>
               </motion.section>
+            )}
+
+            {/* GitHub-Style Contribution Slide */}
+            {activeTab !== "habits" && (
+              <motion.div
+                variants={sectionVariants}
+                initial="hidden"
+                animate="visible"
+                custom={0.1}
+              >
+                <ContributionGraph habits={rawHabits} todayKey={todayKey} />
+              </motion.div>
             )}
 
             {/* Daily Challenges (Habit Cards) */}

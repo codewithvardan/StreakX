@@ -268,6 +268,102 @@ export function buildMonthlyHeatmap(
   });
 }
 
+export function buildContributionGrid(
+  habits,
+  todayKey = getLocalDateKey(),
+  weeksCount = 52
+) {
+  const [ty, tm, td] = todayKey.split("-").map(Number);
+  const todayDate = new Date(ty, tm - 1, td);
+  const todayDow = todayDate.getDay(); // 0=Sun..6=Sat
+  const endOffset = 6 - todayDow; // Saturday of current week
+  const startOffset = endOffset - (weeksCount * 7 - 1);
+  const target = habits.length;
+
+  const shortMonthFmt = new Intl.DateTimeFormat("en-US", { month: "short" });
+  const longDateFmt = new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
+  // Precompute completion count per dateKey in O(habits * dates)
+  const countsByDate = new Map();
+  for (const habit of habits) {
+    for (const dateKey of habit.completedDates || []) {
+      countsByDate.set(dateKey, (countsByDate.get(dateKey) || 0) + 1);
+    }
+  }
+
+  const weeks = [];
+  const monthLabels = [];
+  let totalCheckIns = 0;
+  let activeDays = 0;
+  let bestDayCount = 0;
+  let lastMonthLabeled = -1;
+
+  for (let w = 0; w < weeksCount; w += 1) {
+    const days = [];
+    for (let d = 0; d < 7; d += 1) {
+      const offset = startOffset + w * 7 + d;
+      const dateKey = shiftDateKey(todayKey, offset);
+      const [cy, cm, cd] = dateKey.split("-").map(Number);
+      const cellDate = new Date(cy, cm - 1, cd);
+      const isFuture = offset > 0;
+      const completed = isFuture ? 0 : countsByDate.get(dateKey) || 0;
+
+      if (!isFuture && completed > 0) {
+        totalCheckIns += completed;
+        activeDays += 1;
+        if (completed > bestDayCount) bestDayCount = completed;
+      }
+
+      const ratio = target > 0 ? completed / target : 0;
+      let level = 0;
+      if (!isFuture && completed > 0) {
+        if (ratio >= 1) level = 4;
+        else if (ratio >= 0.7) level = 3;
+        else if (ratio >= 0.4) level = 2;
+        else level = 1;
+      }
+
+      if (d === 0) {
+        const monthIdx = cellDate.getMonth();
+        if (monthIdx !== lastMonthLabeled) {
+          const prevLabel = monthLabels[monthLabels.length - 1];
+          if (!prevLabel || w - prevLabel.weekIndex >= 2) {
+            monthLabels.push({
+              weekIndex: w,
+              label: shortMonthFmt.format(cellDate),
+            });
+            lastMonthLabeled = monthIdx;
+          }
+        }
+      }
+
+      days.push({
+        dateKey,
+        formatted: longDateFmt.format(cellDate),
+        completed,
+        target,
+        level,
+        isToday: offset === 0,
+        isFuture,
+      });
+    }
+    weeks.push(days);
+  }
+
+  return {
+    weeks,
+    monthLabels,
+    totalCheckIns,
+    activeDays,
+    bestDayCount,
+  };
+}
+
 export function loadStoredHabits(userId, todayKey = getLocalDateKey()) {
   try {
     const raw = localStorage.getItem(`streakx_habits_${userId}`);
