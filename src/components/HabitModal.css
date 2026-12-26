@@ -15,7 +15,7 @@
   width: 100%;
   max-width: 470px;
   padding: var(--space-8);
-  border-top: 3px solid var(--color-marigold);
+  border-top: 3px solid var(--color-accent);
 }
 
 .sx-modal-header {
@@ -30,7 +30,7 @@
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: var(--color-marigold);
+  color: var(--color-accent);
   margin-bottom: 6px;
 }
 

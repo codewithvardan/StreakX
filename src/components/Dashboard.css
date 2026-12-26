@@ -53,7 +53,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--color-marigold);
+  color: var(--color-accent);
 }
 
 .sx-operator-tag {
@@ -76,7 +76,7 @@
 }
 
 .sx-welcome-title span {
-  background: linear-gradient(135deg, var(--color-gold-flash) 0%, var(--color-amber) 100%);
+  background: linear-gradient(135deg, var(--color-accent-flash) 0%, var(--color-secondary) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -104,7 +104,7 @@
 }
 
 .sx-motivation-bar svg {
-  color: var(--color-marigold);
+  color: var(--color-accent);
   flex-shrink: 0;
 }
 
@@ -124,11 +124,11 @@
   border-radius: var(--radius-card);
   background: linear-gradient(
     90deg,
-    rgba(245, 185, 66, 0.18) 0%,
-    rgba(42, 22, 62, 0.92) 100%
+    rgba(16, 217, 129, 0.16) 0%,
+    rgba(16, 23, 32, 0.94) 100%
   );
   border: 1px solid var(--border-accent);
-  box-shadow: var(--glow-amber-soft);
+  box-shadow: var(--glow-accent-soft);
 }
 
 .sx-achievement-icon {
@@ -138,7 +138,7 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-md);
-  background: var(--color-marigold);
+  background: var(--color-accent);
   color: var(--text-on-accent);
   flex-shrink: 0;
 }
@@ -153,7 +153,7 @@
 .sx-achievement-copy strong {
   font-size: 0.82rem;
   letter-spacing: 0.1em;
-  color: var(--color-gold-flash);
+  color: var(--color-accent-flash);
 }
 
 .sx-achievement-copy span {
@@ -208,7 +208,7 @@
 
 .sx-stat-card--streak-active {
   border-color: var(--border-accent);
-  box-shadow: var(--shadow-card), var(--glow-amber-soft);
+  box-shadow: var(--shadow-card), var(--glow-accent-soft);
 }
 
 .sx-stat-top {
@@ -231,13 +231,13 @@
 .sx-stat-icon--amber {
   background: var(--accent-soft);
   border-color: var(--border-accent);
-  color: var(--color-marigold);
+  color: var(--color-accent);
 }
 
 .sx-stat-icon--lavender {
-  background: var(--lavender-soft);
-  border-color: rgba(185, 166, 204, 0.35);
-  color: var(--color-lavender);
+  background: var(--secondary-soft);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: var(--color-secondary);
 }
 
 .sx-stat-badge {
@@ -250,14 +250,14 @@
 
 .sx-stat-badge--amber {
   background: var(--accent-soft);
-  color: var(--color-gold-flash);
+  color: var(--color-accent-flash);
   border: 1px solid var(--border-accent);
 }
 
 .sx-stat-badge--lavender {
-  background: var(--lavender-soft);
-  color: var(--color-lavender);
-  border: 1px solid rgba(185, 166, 204, 0.32);
+  background: var(--secondary-soft);
+  color: var(--color-secondary);
+  border: 1px solid rgba(56, 189, 248, 0.34);
 }
 
 .sx-stat-badge--neutral {
@@ -280,8 +280,8 @@
 }
 
 .sx-stat-card--streak-active .sx-stat-oversized {
-  color: var(--color-marigold);
-  text-shadow: 0 0 24px rgba(245, 185, 66, 0.3);
+  color: var(--color-accent-bright);
+  text-shadow: 0 0 24px rgba(16, 217, 129, 0.3);
 }
 
 .sx-stat-oversized span {
@@ -310,7 +310,7 @@
 .sx-stat-progress-fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--color-amber-deep), var(--color-marigold));
+  background: linear-gradient(90deg, var(--color-accent-deep), var(--color-accent));
 }
 
 .sx-stats-secondary {
@@ -369,7 +369,7 @@
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: var(--color-marigold);
+  color: var(--color-accent);
   margin-bottom: 4px;
 }
 
@@ -422,7 +422,7 @@
   position: absolute;
   inset: 0;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--color-marigold), var(--color-amber));
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-bright));
   z-index: -1;
 }
 
@@ -460,11 +460,11 @@
   border-color: var(--border-accent);
   background: linear-gradient(
     155deg,
-    rgba(245, 185, 66, 0.08) 0%,
+    rgba(16, 217, 129, 0.08) 0%,
     var(--bg-surface-raised) 38%,
     var(--bg-surface) 100%
   );
-  box-shadow: var(--shadow-card), var(--glow-amber-soft);
+  box-shadow: var(--shadow-card), var(--glow-accent-soft);
 }
 
 .sx-habit-card-top {
@@ -490,13 +490,13 @@
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-subtle);
-  color: var(--color-lavender);
+  color: var(--color-secondary);
 }
 
 .sx-habit-card.is-completed .sx-habit-icon {
   background: var(--accent-soft);
   border-color: var(--border-accent);
-  color: var(--color-marigold);
+  color: var(--color-accent);
 }
 
 .sx-habit-category {
@@ -522,7 +522,7 @@
 }
 
 .sx-habit-status-tag.is-done {
-  color: var(--color-gold-flash);
+  color: var(--color-accent-flash);
   background: var(--accent-soft);
   border-color: var(--border-accent);
 }
@@ -605,7 +605,7 @@
 .sx-habit-progress-fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--color-lavender), var(--color-marigold));
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
 }
 
 .sx-habit-footer {
@@ -632,10 +632,10 @@
 }
 
 .sx-streak-chip.is-lit {
-  color: var(--color-gold-flash);
+  color: var(--color-accent-flash);
   background: var(--accent-soft);
   border-color: var(--border-accent);
-  box-shadow: var(--glow-amber-soft);
+  box-shadow: var(--glow-accent-soft);
 }
 
 .sx-streak-num {
@@ -686,16 +686,16 @@
 }
 
 .sx-complete-btn.is-done {
-  background: linear-gradient(135deg, var(--color-marigold), var(--color-amber));
-  border-color: rgba(255, 224, 130, 0.6);
+  background: linear-gradient(135deg, var(--color-accent-bright), var(--color-accent));
+  border-color: rgba(134, 247, 200, 0.6);
   color: var(--text-on-accent);
-  box-shadow: var(--glow-amber-soft);
+  box-shadow: var(--glow-accent-soft);
 }
 
 .sx-complete-btn.is-done .sx-complete-check {
   background: var(--text-on-accent);
   border-color: var(--text-on-accent);
-  color: var(--color-marigold);
+  color: var(--color-accent);
 }
 
 .sx-empty-state {

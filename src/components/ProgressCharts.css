@@ -33,7 +33,7 @@
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: var(--color-marigold);
+  color: var(--color-accent);
   margin-bottom: 4px;
 }
 
@@ -56,7 +56,7 @@
   border: 1px solid var(--border-accent);
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--color-gold-flash);
+  color: var(--color-accent-flash);
 }
 
 /* 7-day bar chart */
@@ -88,7 +88,7 @@
 }
 
 .sx-bar-col.is-today .sx-bar-value {
-  color: var(--color-marigold);
+  color: var(--color-accent);
   font-weight: 800;
 }
 
@@ -110,8 +110,8 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(185, 166, 204, 0.12) 0%,
-    rgba(185, 166, 204, 0.02) 100%
+    rgba(56, 189, 248, 0.12) 0%,
+    rgba(56, 189, 248, 0.02) 100%
   );
 }
 
@@ -122,14 +122,14 @@
   border-radius: 6px 6px 0 0;
   background: linear-gradient(
     180deg,
-    var(--color-gold-flash) 0%,
-    var(--color-marigold) 45%,
-    var(--color-amber-deep) 100%
+    var(--color-accent-flash) 0%,
+    var(--color-accent) 48%,
+    var(--color-accent-deep) 100%
   );
 }
 
 .sx-bar-col.is-today .sx-bar-fill {
-  box-shadow: var(--glow-amber-soft);
+  box-shadow: var(--glow-accent-soft);
 }
 
 .sx-bar-day {
@@ -141,7 +141,7 @@
 }
 
 .sx-bar-col.is-today .sx-bar-day {
-  color: var(--color-marigold);
+  color: var(--color-accent);
   font-weight: 800;
 }
 
@@ -171,9 +171,9 @@
 
 .sx-ring-progress {
   fill: none;
-  stroke: var(--color-marigold);
+  stroke: var(--color-accent);
   stroke-linecap: round;
-  filter: drop-shadow(0 0 10px rgba(245, 185, 66, 0.38));
+  filter: drop-shadow(0 0 10px rgba(16, 217, 129, 0.4));
 }
 
 .sx-ring-center {
@@ -245,8 +245,8 @@
   border-radius: var(--radius-pill);
   background: linear-gradient(
     90deg,
-    var(--color-lavender) 0%,
-    var(--color-marigold) 100%
+    var(--color-secondary) 0%,
+    var(--color-accent) 100%
   );
 }
 
@@ -297,7 +297,7 @@
 }
 
 .sx-heatmap-tile.is-today {
-  outline: 2px solid var(--color-gold-flash);
+  outline: 2px solid var(--color-accent-flash);
   outline-offset: 1px;
 }
 
@@ -308,33 +308,33 @@
 }
 
 .sx-heat-level-0 {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--contrib-0);
   color: var(--text-muted);
 }
 
 .sx-heat-level-1 {
-  background: rgba(245, 185, 66, 0.16);
-  border-color: rgba(245, 185, 66, 0.25);
-  color: var(--color-gold-flash);
+  background: var(--contrib-1);
+  border-color: rgba(16, 217, 129, 0.28);
+  color: var(--color-accent-flash);
 }
 
 .sx-heat-level-2 {
-  background: rgba(245, 185, 66, 0.36);
-  border-color: rgba(245, 185, 66, 0.45);
+  background: var(--contrib-2);
+  border-color: rgba(16, 217, 129, 0.48);
   color: var(--text-primary);
 }
 
 .sx-heat-level-3 {
-  background: rgba(255, 167, 38, 0.65);
-  border-color: rgba(255, 167, 38, 0.78);
+  background: var(--contrib-3);
+  border-color: rgba(52, 232, 158, 0.72);
   color: var(--text-on-accent);
 }
 
 .sx-heat-level-4 {
-  background: linear-gradient(135deg, var(--color-gold-flash), var(--color-marigold));
-  border-color: var(--color-gold-flash);
+  background: var(--contrib-4);
+  border-color: var(--color-accent-flash);
   color: var(--text-on-accent);
-  box-shadow: 0 0 14px -4px rgba(245, 185, 66, 0.55);
+  box-shadow: 0 0 14px -4px rgba(52, 232, 158, 0.55);
 }
 
 /* Current vs Longest Streak Comparison */
@@ -373,7 +373,7 @@
 }
 
 .sx-compare-num--amber {
-  color: var(--color-marigold);
+  color: var(--color-accent);
 }
 
 .sx-compare-track {
@@ -390,12 +390,12 @@
 }
 
 .sx-compare-fill--amber {
-  background: linear-gradient(90deg, var(--color-amber-deep), var(--color-marigold));
-  box-shadow: var(--glow-amber-soft);
+  background: linear-gradient(90deg, var(--color-accent-deep), var(--color-accent-bright));
+  box-shadow: var(--glow-accent-soft);
 }
 
 .sx-compare-fill--lavender {
-  background: linear-gradient(90deg, rgba(185, 166, 204, 0.5), var(--color-lavender));
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.5), var(--color-secondary));
 }
 
 .sx-compare-callout {
@@ -409,7 +409,7 @@
 }
 
 .sx-compare-callout strong {
-  color: var(--color-marigold);
+  color: var(--color-accent);
 }
 
 @media (max-width: 980px) {

@@ -36,8 +36,8 @@
   border-radius: var(--radius-sm);
   background: var(--accent-soft);
   border: 1px solid var(--border-accent);
-  color: var(--color-marigold);
-  box-shadow: var(--glow-amber-soft);
+  color: var(--color-accent);
+  box-shadow: var(--glow-accent-soft);
 }
 
 .sx-nav-wordmark {
@@ -48,7 +48,7 @@
 }
 
 .sx-nav-wordmark span {
-  color: var(--color-marigold);
+  color: var(--color-accent);
 }
 
 .sx-nav-motto {
@@ -102,8 +102,8 @@
   bottom: 2px;
   height: 2.5px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--color-marigold), var(--color-amber));
-  box-shadow: var(--glow-amber-soft);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-secondary));
+  box-shadow: var(--glow-accent-soft);
 }
 
 .sx-nav-actions {
@@ -131,8 +131,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--color-marigold);
-  box-shadow: 0 0 8px rgba(245, 185, 66, 0.8);
+  background: var(--color-accent);
+  box-shadow: 0 0 8px rgba(16, 217, 129, 0.8);
   flex-shrink: 0;
 }
 

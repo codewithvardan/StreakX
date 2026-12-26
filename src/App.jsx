@@ -49,8 +49,8 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="sx-atmosphere" aria-hidden="true">
-        <span className="sx-atmosphere-glow sx-atmosphere-glow--aubergine" />
-        <span className="sx-atmosphere-glow sx-atmosphere-glow--amber" />
+        <span className="sx-atmosphere-glow sx-atmosphere-glow--emerald" />
+        <span className="sx-atmosphere-glow sx-atmosphere-glow--cyan" />
       </div>
 
       <AnimatePresence mode="wait">

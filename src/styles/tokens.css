@@ -1,51 +1,57 @@
 /* ==========================================================================
    STREAKX DESIGN TOKENS — NO EXCUSES. JUST CONSISTENCY.
-   Deep Aubergine + Obsidian surfaces with Electric Marigold & Amber highlights
+   Midnight Carbon & Slate surfaces with Signal Emerald & Cyan highlights
    ========================================================================== */
 
 :root {
-  /* Core Surfaces (Almost-black & Deep Aubergine) */
-  --bg-void: #07050A;
-  --bg-obsidian: #0D0914;
-  --bg-surface: #140E1E;
-  --bg-surface-raised: #1B1328;
-  --bg-surface-elevated: #221733;
-  --bg-aubergine: #2A163E;
-  --bg-nav: rgba(10, 7, 15, 0.84);
-  --bg-input: #0B0811;
-  --bg-input-focus: #120C1C;
+  /* Core Surfaces (Midnight Carbon & Deep Slate) */
+  --bg-void: #06090D;
+  --bg-obsidian: #0B1016;
+  --bg-surface: #101720;
+  --bg-surface-raised: #151E29;
+  --bg-surface-elevated: #1B2635;
+  --bg-nav: rgba(6, 9, 13, 0.85);
+  --bg-input: #090D12;
+  --bg-input-focus: #0F161E;
 
-  /* Electric Marigold & Amber Highlights */
-  --color-marigold: #F5B942;
-  --color-amber: #FFA726;
-  --color-amber-deep: #D97706;
-  --color-gold-flash: #FFE082;
-  --color-lavender: #B9A6CC;
+  /* Signal Emerald & Cool Cyan Highlights */
+  --color-accent: #10D981;
+  --color-accent-bright: #34E89E;
+  --color-accent-deep: #059669;
+  --color-accent-flash: #86F7C8;
+  --color-secondary: #38BDF8;
 
   /* High-Contrast Typography */
-  --text-primary: #F5F3F8;
-  --text-secondary: #B2A6C4;
-  --text-muted: #7C7090;
-  --text-on-accent: #09060D;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-on-accent: #04130C;
 
   /* Accent Tints */
-  --accent-soft: rgba(245, 185, 66, 0.12);
-  --accent-medium: rgba(245, 185, 66, 0.22);
-  --lavender-soft: rgba(185, 166, 204, 0.12);
+  --accent-soft: rgba(16, 217, 129, 0.12);
+  --accent-medium: rgba(16, 217, 129, 0.22);
+  --secondary-soft: rgba(56, 189, 248, 0.12);
+
+  /* Contribution Graph Levels (GitHub-inspired Signal Emerald ramp) */
+  --contrib-0: #161E28;
+  --contrib-1: #0C4A33;
+  --contrib-2: #087F52;
+  --contrib-3: #10B981;
+  --contrib-4: #34E89E;
 
   /* Semantic Status (always paired with icons/text) */
-  --status-success-text: #FFE082;
-  --status-success-bg: rgba(245, 185, 66, 0.13);
-  --status-success-border: rgba(245, 185, 66, 0.45);
+  --status-success-text: #86F7C8;
+  --status-success-bg: rgba(16, 217, 129, 0.13);
+  --status-success-border: rgba(16, 217, 129, 0.45);
   --status-error-text: #FECDD3;
-  --status-error-bg: rgba(225, 29, 72, 0.16);
-  --status-error-border: rgba(244, 63, 94, 0.45);
+  --status-error-bg: rgba(244, 63, 94, 0.16);
+  --status-error-border: rgba(251, 113, 133, 0.45);
 
   /* Structural Borders */
-  --border-subtle: rgba(245, 243, 248, 0.08);
-  --border-default: rgba(245, 243, 248, 0.14);
-  --border-strong: rgba(245, 243, 248, 0.26);
-  --border-accent: rgba(245, 185, 66, 0.52);
+  --border-subtle: rgba(241, 245, 249, 0.08);
+  --border-default: rgba(241, 245, 249, 0.14);
+  --border-strong: rgba(241, 245, 249, 0.26);
+  --border-accent: rgba(16, 217, 129, 0.52);
 
   /* Depth Shadows & Restrained Glows */
   --shadow-card:
@@ -54,8 +60,8 @@
   --shadow-elevated:
     0 28px 60px -16px rgba(0, 0, 0, 0.88),
     0 4px 16px rgba(0, 0, 0, 0.55);
-  --glow-amber-soft: 0 0 28px -6px rgba(245, 185, 66, 0.28);
-  --glow-amber: 0 0 36px -4px rgba(255, 167, 38, 0.42);
+  --glow-accent-soft: 0 0 28px -6px rgba(16, 217, 129, 0.28);
+  --glow-accent: 0 0 36px -4px rgba(52, 232, 158, 0.42);
 
   /* Radii */
   --radius-sm: 8px;
