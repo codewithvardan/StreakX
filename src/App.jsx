@@ -90,7 +90,7 @@ function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
-            <Auth />
+            <Auth onAuthSuccess={(nextSession) => setSession(nextSession)} />
           </motion.div>
         )}
       </AnimatePresence>

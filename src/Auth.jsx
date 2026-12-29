@@ -10,7 +10,7 @@ const PILLARS = [
   "Nobody is coming. Show up for yourself.",
 ];
 
-function Auth() {
+function Auth({ onAuthSuccess }) {
   const [isLogin, setIsLogin] = useState(true);
 
   const [email, setEmail] = useState("");
@@ -29,18 +29,43 @@ function Auth() {
 
     try {
       if (isLogin) {
-        await signIn(email, password);
-        setMessage("Login successful!");
+        const data = await signIn(email, password);
+        if (data?.session) {
+          onAuthSuccess?.(data.session);
+        } else {
+          setMessage("Login successful!");
+        }
       } else {
         const data = await signUp(email, password);
 
-        if (data.session) {
-          setMessage("Account created successfully!");
-        } else {
-          setMessage(
-            "Account created! Please check your email to confirm your account."
-          );
+        if (data?.session) {
+          onAuthSuccess?.(data.session);
+          return;
         }
+
+        if (
+          data?.user &&
+          Array.isArray(data.user.identities) &&
+          data.user.identities.length === 0
+        ) {
+          setError("An account with this email already exists. Please log in instead.");
+          return;
+        }
+
+        // Attempt direct sign-in if the project allows immediate password login
+        try {
+          const signInData = await signIn(email, password);
+          if (signInData?.session) {
+            onAuthSuccess?.(signInData.session);
+            return;
+          }
+        } catch {
+          // Email confirmation is enforced by Supabase; show clear guidance below
+        }
+
+        setMessage(
+          "Account created! Supabase requires email confirmation before entering — please confirm the link sent to your email."
+        );
       }
     } catch (err) {
       setError(err.message);
