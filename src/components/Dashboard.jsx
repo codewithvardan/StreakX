@@ -567,7 +567,11 @@ function Dashboard({ user }) {
                 {filteredHabits.length === 0 ? (
                   <div className="surface-card sx-empty-state">
                     <CheckCircleIcon size={26} />
-                    <p>No challenges in this category yet. Set a standard now.</p>
+                    <p>
+                      {habits.length === 0
+                        ? "No habits yet. Create your first daily challenge to start Day 1."
+                        : "No challenges in this category yet. Set a standard now."}
+                    </p>
                     <button
                       type="button"
                       className="btn btn-primary"

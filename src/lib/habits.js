@@ -27,59 +27,6 @@ export function formatReadableDate(dateKey) {
   }).format(date);
 }
 
-function buildPastDateRange(todayKey, daysBackCount) {
-  const dates = [];
-  for (let i = daysBackCount; i >= 1; i -= 1) {
-    dates.push(shiftDateKey(todayKey, -i));
-  }
-  return dates;
-}
-
-export function createDefaultHabits(todayKey = getLocalDateKey()) {
-  return [
-    {
-      id: "habit-meditate",
-      name: "Morning Stillness",
-      category: "Mindfulness",
-      schedule: "Daily • 15 min",
-      completedDates: buildPastDateRange(todayKey, 5),
-      bestStreak: 12,
-      legacyStreakOffset: 0,
-      legacyAnchorDate: null,
-    },
-    {
-      id: "habit-deep-work",
-      name: "Deep Focus Sprint",
-      category: "Deep Work",
-      schedule: "Daily • 90 min",
-      completedDates: buildPastDateRange(todayKey, 3),
-      bestStreak: 9,
-      legacyStreakOffset: 0,
-      legacyAnchorDate: null,
-    },
-    {
-      id: "habit-movement",
-      name: "Strength & Mobility",
-      category: "Fitness",
-      schedule: "Daily • 40 min",
-      completedDates: [shiftDateKey(todayKey, -3), shiftDateKey(todayKey, -2)],
-      bestStreak: 7,
-      legacyStreakOffset: 0,
-      legacyAnchorDate: null,
-    },
-    {
-      id: "habit-hydration",
-      name: "Evening Wind-Down",
-      category: "Health",
-      schedule: "Daily • 10:00 PM",
-      completedDates: [shiftDateKey(todayKey, -1)],
-      bestStreak: 6,
-      legacyStreakOffset: 0,
-      legacyAnchorDate: null,
-    },
-  ];
-}
-
 export function normalizeHabit(rawHabit, todayKey = getLocalDateKey()) {
   if (!rawHabit || typeof rawHabit !== "object") return null;
 
@@ -206,7 +153,7 @@ export function getTotalCompletedDays(habits) {
 }
 
 export function buildWeeklyHistory(habits, todayKey = getLocalDateKey()) {
-  const target = Math.max(habits.length, 1);
+  const target = habits.length;
 
   return Array.from({ length: 7 }, (_, idx) => {
     const offset = idx - 6;
@@ -219,7 +166,7 @@ export function buildWeeklyHistory(habits, todayKey = getLocalDateKey()) {
     return {
       dateKey,
       label: formatDayShort(dateKey),
-      completed: Math.min(completed, target),
+      completed: target > 0 ? Math.min(completed, target) : 0,
       target,
       isToday: offset === 0,
     };
@@ -368,14 +315,14 @@ export function loadStoredHabits(userId, todayKey = getLocalDateKey()) {
   try {
     const raw = localStorage.getItem(`streakx_habits_${userId}`);
     if (!raw) {
-      const defaults = createDefaultHabits(todayKey);
-      saveStoredHabits(userId, defaults);
-      return defaults;
+      saveStoredHabits(userId, []);
+      return [];
     }
 
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) {
-      return createDefaultHabits(todayKey);
+      saveStoredHabits(userId, []);
+      return [];
     }
 
     const normalized = parsed
@@ -386,7 +333,7 @@ export function loadStoredHabits(userId, todayKey = getLocalDateKey()) {
     saveStoredHabits(userId, normalized);
     return normalized;
   } catch {
-    return createDefaultHabits(todayKey);
+    return [];
   }
 }
 

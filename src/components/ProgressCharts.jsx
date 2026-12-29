@@ -82,11 +82,10 @@ function ProgressCharts({
 
           <div className="sx-bar-chart" role="img" aria-label="7-day habit completion bar chart">
             {weeklyHistory.map((day, idx) => {
-              const target = Math.max(day.target, 1);
-              const completedHeight = Math.min(
-                100,
-                Math.round((day.completed / target) * 100)
-              );
+              const completedHeight =
+                day.target > 0
+                  ? Math.min(100, Math.round((day.completed / day.target) * 100))
+                  : 0;
               const isToday = day.isToday;
 
               return (
